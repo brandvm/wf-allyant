@@ -6,6 +6,274 @@ Harvested from client builds made from this template (`Scope:
 template-candidate` entries in their `GOTCHAS.md`). Module and file names
 refer to the project the lesson came from; Status is that project's.
 
+### 2026-12-03 · A new first-paint state can break staging before the push
+- Area: loader
+- Symptom: none (avoided): the Webflow part of a new hero was about to go
+  live before its code. The old bundle's rules for the same state class
+  would have locked the page and hidden the nav for 6 s.
+- Cause: Webflow publishes at once; the bundle only after a push.
+- Fix: give a new first-paint state a class name the old bundle and
+  stylesheet don't know, and test with the local `dist/` swapped in for
+  the staging files before publishing.
+- Status: fixed in that project
+
+### 2026-12-02 · The pixel comparison counted the prototype's grid overlay
+- Area: ci
+- Symptom: a per-section pixel comparison of prototype and staging showed
+  differences in sections that match.
+- Cause: the prototype's layout grid overlay was on and was in its
+  screenshots.
+- Fix: before shooting, hide everything that isn't the section: the
+  prototype's overlays, the fixed bars and the Webflow badge. Compare
+  section by section (one height difference shifts everything below it).
+  First compare the prototype with itself: anything but 0% is a fault in
+  the method.
+- Status: fixed in that project
+
+### 2026-12-01 · Unquoted heredoc ate the Markdown code spans
+- Area: ci
+- Symptom: a docs edit written with `python3 - <<EOF` lost every backtick
+  code span, with a "command not found" for each.
+- Cause: the shell runs backticks inside an unquoted heredoc as commands.
+- Fix: quote the delimiter (`<<'EOF'`) whenever the text holds Markdown.
+- Status: documented
+
+### 2026-11-30 · pnpm screens times out once a page has a looping video
+- Area: ci
+- Symptom: `pnpm screens` stopped with a 30 s TimeoutError after a page
+  got an autoplaying, looping video.
+- Cause: the script waits for `networkidle`, and a looping video keeps
+  requesting pieces of its file, so the network never goes idle.
+- Fix: in `prototype/scripts/`, change the wait to `waitUntil: 'load'`,
+  then `await page.waitForLoadState('networkidle', { timeout: 5000
+  }).catch(() => {})`. Same in `check-states.mjs` and `measure-type.mjs`.
+- Status: fixed in that project; open in the prototype starter
+
+### 2026-11-30 · The prototype lived outside the repo and was never versioned
+- Area: ci
+- Symptom: after weeks of work, the localhost prototype (the approved
+  design reference, its style guide and motion pages, the modules later
+  ported to the repo) existed on one laptop only. Nothing was committed,
+  nobody else could run it, and "commit and push" left all of it behind.
+- Cause: `new-project` copied the prototype starter into the workspace
+  beside the repo (`<Client>/prototype/`), and the docs called it "Not in
+  git".
+- Fix: `new-project` puts it in the repo as `prototype/` (its own
+  `package.json`, lockfile and `.gitignore`: node_modules, screenshots and
+  decoded Figma files stay out) and writes `"prototypeDir": "prototype"`
+  to the config. The scripts look for `prototype/` first, then
+  `../prototype`, so existing projects keep working. To move an existing
+  one: stop the dev server, `mv <Client>/prototype <Client>/<repo>/`, set
+  `prototypeDir`, update the workspace `.claude/launch.json` and any hook
+  paths, then commit. Client repos are public: scan the prototype for
+  keys before the first commit.
+- Status: fixed in the template (1.2.0)
+
+### 2026-11-27 · Hero images bound to a component image prop publish `sizes="250px"`
+- Area: perf, loader
+- Symptom: every hero built from a component with an image prop looked
+  soft: the `<img>` had a full `srcset` but `sizes="250px"`, so a 1440px
+  screen at 2× loaded the 500px file. The same class on a plain Image
+  published `sizes="100vw"`.
+- Cause: Webflow works out `sizes` from the Image element; for an image
+  bound to a component prop it falls back to 250px. A default image on the
+  prop, the Image's width and height settings and a re-render in the
+  Designer didn't change it, and `sizes` is refused as an attribute.
+- Fix: a small script in the site head code that watches the page with a
+  MutationObserver while it is being parsed, sets `sizes="100vw"` on each
+  full-width image class that has a `srcset`, and stops at
+  `DOMContentLoaded`. Where the picture needn't be a prop, build a DOM
+  `<img>` instead (mcp.md, "Webflow rewrites an Image's `sizes`"). Check
+  `currentSrc` at 1440@2× and 390@3×, not the largest file in `srcset`.
+  If it still looks soft, the source file is too small.
+- Status: fixed in five sites
+
+### 2026-11-25 · Staging deploy failed: "No artifacts named github-pages"
+- Area: ci
+- Symptom: staging runs built and uploaded `dist/`, then `deploy-pages`
+  failed with "Found 0 artifact(s)". A plain re-run passed each time.
+- Cause: upload and deploy were steps of one job; the deploy asked for the
+  artifact 0.3 s after the upload, before GitHub listed it.
+- Fix: two jobs, as GitHub's own Pages workflow has: one builds and
+  uploads, the other deploys with `needs:`. The template's `staging.yml`
+  is built this way; `pnpm update-skills` doesn't replace workflows, so
+  copy it by hand into an older client repo.
+- Status: fixed in the template
+
+### 2026-11-24 · Lighthouse's "render-blocking" saving for the repo stylesheet isn't real
+- Area: perf, loader
+- Symptom: every page listed the repo's `styles.css` as render-blocking
+  with about 750 ms to save, which pointed at inlining it or loading it
+  async.
+- Cause: the saving is an estimate. With that stylesheet's requests taken
+  out of a saved run, the score didn't move (81 → 81, 78 → 78): Webflow's
+  own stylesheet holds the first paint just as long.
+- Fix: none needed. To test a change before making it: save a run
+  (`lighthouse <url> -G=<dir>`), delete one URL's requests from
+  `defaultPass.devtoolslog.json` and re-score (`lighthouse -A=<dir>`). See
+  "Lighthouse counts anything that finishes before the first paint".
+- Status: documented
+
+### 2026-11-23 · `wf:parity` can't test inline custom code; strip the document instead
+- Area: ci
+- Symptom: `wf:parity` had nothing to swap on a site whose old code was
+  all inline (footer scripts, page code, an Embed).
+- Cause: `parity.oldAssets` matches requested files, not inline blocks.
+- Fix: a Playwright route on the live page: fetch the HTML, cut the old
+  inline scripts (one marker regex each), add `dist/styles.css` and
+  `dist/index.js`, and compare with the untouched page. Render the
+  untouched page twice first, for the noise level. Pass functions to
+  `String.replace`: a minified bundle holds `$&` and `$'`, which a string
+  replacement turns into copies of the page.
+- Status: worked around; open in the template (an inline mode)
+
+### 2026-11-23 · wf:parity reports minified custom-property text as differences
+- Area: ci, css
+- Symptom: `wf:parity --live` listed 200+ differences per page, all CSS
+  custom properties (`0.54902` against `.54902`, spaces in `clamp()` and
+  `color()`).
+- Cause: a computed custom property keeps its source text, and the old and
+  new sheets came from different minifiers. The styles that use them were
+  the same. The script evens out only a leading zero after a space, comma
+  or bracket, not the spaces.
+- Fix: `"parity": { "ignore": "--[\\w-]+" }` in the config; every real
+  property is still compared. `.w-container` auto margins can differ
+  between two runs too: `--control` shows that noise.
+- Status: worked around; open in the template
+
+### 2026-11-23 · Staging changes don't reach the release domain
+- Area: release
+- Symptom: a cookie banner passed every check on staging, but on the live
+  domain it would have stayed on screen, with Accept doing nothing and
+  tracking loading without consent.
+- Cause: with `RELEASE` set, the live domain loads the pinned tag, which
+  was older than the consent module; staging always loads the newest
+  build. The head code isn't versioned and already expected the new one.
+- Fix: after any `src/` change that must ship, cut a release and set
+  `RELEASE` to it in the pasted head code. Test the live behaviour before
+  the publish: in Playwright, answer the live domain with the staging
+  HTML (`page.route`), so the loader takes its release path.
+- Status: fixed in that project
+
+### 2026-11-20 · `pnpm update-skills` replaces a customised `build.mjs`
+- Area: ci, release
+- Symptom: after an update, `pnpm build` deleted a second bundle from
+  `dist/` and wrote fonts as separate files instead of inlining them.
+  Tests and `pnpm check` still passed.
+- Cause: `build.mjs` is template tooling and is replaced whole, with the
+  project's extra entry point and font loader.
+- Fix: mark project changes in `build.mjs` with a comment. After every
+  `pnpm update-skills`, run `git diff build.mjs`, put them back, build,
+  and check `git status dist` before committing. See css.md, "The
+  template's base CSS would restyle a live site during a migration".
+- Status: open in the template (no setting for extra entries or loaders)
+
+### 2026-11-20 · `pnpm update-skills` seeds the full icon font next to a subset
+- Area: ci, perf
+- Symptom: an update added `src/phosphor.css`, the full 147 KB icon font
+  and an `@import`, on a site that already ships its own small subset.
+- Cause: the seed is added whenever `src/phosphor.css` is missing; it
+  doesn't look for icon rules already in the stylesheet.
+- Fix: `pnpm phosphor none`. It deletes the font and leaves an empty
+  `src/phosphor.css`, so the seed isn't added again.
+- Status: worked around; open in the template
+
+### 2026-11-19 · Template tests assume the template's own state and fail in a client repo
+- Area: ci
+- Symptom: right after `pnpm new-project`, or once a build plan was
+  running, `pnpm test` failed, and with it CI and the staging deploy:
+  the loader tests expected `http://localhost:3000/index.js`, and the
+  progress tests failed on the project's own `progress.json`.
+- Cause: the loader tests (`tests/loader.check.mjs`,
+  `tests/environment-switcher.spec.mjs`) hard-code
+  `const local = 'http://localhost:3000/'`, while new-project writes the
+  project's devPort into loader.html's DEV. The progress test copies the
+  repo's `docs/handoff/progress.json` and asserts it is empty, which only
+  holds in the template. Earlier versions also tested template-only
+  files that new-project removes (the what's-new test read `CHANGELOG.md`).
+  The module tests expect every starter module in the bundle: a live site
+  moved onto the template without them failed three tests.
+- Fix: read the dev origin back from loader.html (`var DEV = "…"`), as
+  the tests already do for OWNER and SITE; seed the progress test repo
+  with `serialize(empty())` instead of the project's file; skip tests of
+  template-only files when the file is absent; skip a starter module's
+  test when `src/index.ts` has no `run('<name>'` for it. `pnpm
+  update-skills` doesn't copy `tests/`: take the fixed files by hand.
+- Status: fixed in the template (1.0.0 and 1.0.1), except the module tests
+
+### 2026-11-06 · A GitHub Pages outage leaves staging on the old bundle
+- Area: release, ci
+- Symptom: the staging deploy sat in `deployment_queued`, was cancelled
+  twice on GitHub's side, and the test-browser install hung for minutes;
+  staging kept serving the old bundle.
+- Cause: a GitHub Pages outage. Staging has no other source, and while
+  `RELEASE = null` neither does a custom domain.
+- Fix: emergency only: in the head code point the staging URL at
+  jsDelivr for the pushed commit
+  (`https://cdn.jsdelivr.net/gh/<org>/<repo>@<full-sha>/dist/`, `dist/` is
+  committed), keep `loader.html` matching, and revert once Pages is back.
+  Don't publish Webflow after removing old interactions until the new
+  bundle is live. Long term, cut a release early so production never
+  depends on Pages.
+- Status: worked around
+
+### 2026-11-06 · A site duplicated from the starter runs the template's bundle
+- Area: loader
+- Symptom: staging loaded the template repo's `index.js` and `styles.css`;
+  none of the project's modules ran, although its batches were pushed.
+- Cause: the site was duplicated from the starter site with the head code
+  and Embeds already pasted for the template repo. `pnpm new-project`
+  fills in `loader.html` in the repo, but nothing re-pastes it into
+  Webflow, and `wf:install` normalises `OWNER`, `SITE` and the github.io
+  URL before comparing, so a loader pointing at another repo passes.
+- Fix: re-paste all four pieces from `loader.html`. Head and footer code
+  can be written through the MCP (`set_site_freeform_code`, read back
+  with `get_site_freeform_code`) and Embeds through `set_settings` key
+  `code` (mcp.md, "Three 'manual' steps the API can do after all"); only
+  the publish needs the person. Check the network panel on staging for
+  the project's own repo URL. Proposed: `wf:install` (or the staging
+  check) fails when the published `OWNER`/`SITE` differ from the repo's.
+- Status: fixed in that project; open in the template (check)
+
+### 2026-11-03 · A tag name in an HTML comment: crawlers report "Missing body"
+- Area: loader
+- Symptom: Screaming Frog (25.0) listed "Validation: Missing `<body>` Tag"
+  (Issue, High) on every HTML page, though every page has a body.
+- Cause: an HTML comment in the pasted head code contained the literal
+  text `<style>`. Browsers ignore comments; the crawler's validator treats
+  the text as a tag. Bisected on local copies of a live page: changing
+  only that word cleared it. Tag text inside `<script>` (JS comments,
+  strings) does not trigger it.
+- Fix: never write a tag name in angle brackets in an HTML comment in
+  anything pasted into Webflow (head code, footer code, Embeds); write
+  "the style tag" instead. JS comments inside a script are fine.
+- Status: fixed in that project
+
+### 2026-10-19 · `wf:* --live` measures staging, not the live domain
+- Area: ci, perf
+- Symptom: the webflow-audit skill runs every check with `--live`, but
+  only `seo`, `parity`, `install`, `overflow`, `tracking`, `redirects` and
+  `domain` read `liveUrl`. `perf`, `baseline`, `outline`, `a11y`, `links`,
+  `html`, `film` and the rest build URLs from `stagingUrl`; with `--live`
+  they only stop swapping in the local bundle, so they check
+  `*.webflow.io`, not the custom domain. On one project `wf:baseline save
+  --live` and then `compare` said "same" everywhere: both had shot
+  staging.
+- Cause: in `lib.mjs`, `--live` meant "the deployed bundle" (written
+  before sites had a custom domain), while the audit skill means "the
+  live domain".
+- Fix: one project changed `loadConfig()` to point `stagingUrl` at
+  `liveUrl` when `--live` is passed and `liveUrl` is set, so every script
+  follows, and `perf.mjs` to use `liveUrl`. Until the template does the
+  same, keep a second config in its own folder, e.g.
+  `.webflow-build/live/webflow-build.config.json`: a copy with
+  `stagingUrl` set to the live domain and `"repoDir": "../.."`. Run the
+  scripts from that folder with `node` (`pnpm wf:…` always runs from the
+  repo root and reads the root config); for `wf:baseline`, point `--dir`
+  at the shared baselines. Check the URLs a script prints.
+- Status: open in the template (`lib.mjs` `loadConfig()` and `perf.mjs`
+  still use `stagingUrl`)
+
 ### 2026-10-30 · A staging page can't load a localhost bundle; port 3000 is shared across projects
 - Area: loader
 - Symptom: checking unpushed code on webflow.io, the dev flag
@@ -21,7 +289,14 @@ refer to the project the lesson came from; Status is that project's.
   `dist/` and a static build of the prototype (`vite build --base
   /proto/`) to a scratch folder, save the published staging HTML there
   with the loader's staging URL rewritten to the local server, and serve
-  it all from one local origin.
+  it all from one local origin. Simpler, without a dev server: after
+  `pnpm build`, open staging in headless Playwright and answer the bundle
+  requests from `dist/` (`page.route(/<org>\.github\.io\/<repo>\/(.+)/)`
+  fulfilled from `dist/<file>`); it also avoids a hidden browser pane's
+  frozen animations. A launch config that runs `pnpm dev` from the
+  workspace root needs `"cwd": "<repo folder>"`: `pnpm --dir` there runs
+  the global pnpm against the repo's pinned version and fails
+  (ERR_PNPM_BAD_PM_VERSION).
 - Status: fixed in template 0.20.0 (a dev port per project: `devPort`)
 - Found by: claude
 
