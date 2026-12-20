@@ -15,6 +15,12 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 
 ## Status
 
+2026-12-20 (preview) — **Hosted preview of the prototype** through GitHub
+Pages: https://brandvm.github.io/wf-allyant/prototype/, built by
+`.github/workflows/prototype-preview.yml` on a push to `prototype/rebuild`.
+Public to anyone with the address, hidden from search engines (noindex).
+Read the workflow's header before merging to `master` or deploying staging.
+
 2026-12-20 (approval) — **Every prototype page approved by the person.**
 Still needed before the Webflow build starts: the client's approval in
 writing, approval of the CMS plan (with the missing fields listed below),

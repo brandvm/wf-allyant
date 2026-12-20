@@ -46,7 +46,7 @@ const host = window as Host;
 
 // Paths that always load in full: the style guide and media pages
 // (conventions.md §12) carry no Barba wrapper.
-const FULL_LOAD_PATHS = ['/design'];
+const FULL_LOAD_PATHS = [`${import.meta.env.BASE_URL}design`];
 const DOWNLOAD = /\.(pdf|zip|docx?|xlsx?|pptx?|csv|mp4|mov)$/i;
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,53 @@
+# Puts the prototype online at
+# https://brandvm.github.io/wf-allyant/prototype/ on every push to
+# prototype/rebuild that changes it.
+#
+# A Pages deploy replaces the whole site, and the same site serves the
+# staging bundles Webflow loads. So this carries the bundles along exactly
+# as they were last deployed (STAGING_REF), not this branch's dist/.
+# A deploy from staging.yml uploads dist/ alone and takes the preview
+# offline: when this branch is merged, build the prototype there instead and
+# delete this file.
+#
+# Needs: Settings › Environments › github-pages › prototype/rebuild allowed
+# to deploy.
+name: prototype-preview
+on:
+  push:
+    branches: [prototype/rebuild]
+    paths: ['prototype/**', '.github/workflows/prototype-preview.yml']
+permissions: { contents: read }
+concurrency: { group: prototype-preview, cancel-in-progress: true }
+env:
+  STAGING_REF: '1625406'
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pnpm --dir prototype install --frozen-lockfile
+      - run: pnpm --dir prototype check
+      - name: Assemble the site
+        env: { PROTOTYPE_BASE: /wf-allyant/prototype/ }
+        run: |
+          mkdir site
+          git archive "$STAGING_REF" dist | tar -x --strip-components=1 -C site
+          # Stop if staging has been deployed since: STAGING_REF needs updating.
+          for f in styles.css index.js version.json; do
+            curl -fsS "https://brandvm.github.io/wf-allyant/$f" | cmp - "site/$f" || {
+              echo "::error::Live $f differs from $STAGING_REF. Update STAGING_REF to the deployed commit."
+              exit 1
+            }
+          done
+          pnpm --dir prototype build
+          cp -R prototype/dist site/prototype
+          cp site/prototype/404/index.html site/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - uses: actions/deploy-pages@v4

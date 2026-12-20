@@ -47,8 +47,29 @@ const cleanUrls = () => ({
   },
 });
 
+// The hosted preview lives in a subfolder (PROTOTYPE_BASE, e.g.
+// /wf-allyant/prototype/). Vite moves the assets there; page links stay as
+// Webflow will have them in the source and get the folder here. The preview
+// is kept out of search engines.
+const base = process.env.PROTOTYPE_BASE || '/';
+const hostedPreview = () => ({
+  name: 'hosted-preview',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (html) =>
+      base === '/'
+        ? html
+        : html
+            .replace(/(<a\b[^>]*?\shref=")\/(?!\/)([^"]*)"/g, (all, start, path) =>
+              `/${path}`.startsWith(base) ? all : `${start}${path ? base + path : base.slice(0, -1)}"`)
+            .replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">'),
+  },
+});
+
 export default defineConfig({
-  plugins: [includes(), cleanUrls()],
+  base,
+  plugins: [includes(), cleanUrls(), hostedPreview()],
   build: {
     rollupOptions: {
       input: Object.fromEntries(Object.entries(pages).map(([k, v]) => [k, resolve(root, v)])),
