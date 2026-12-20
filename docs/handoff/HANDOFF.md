@@ -15,6 +15,49 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 
 ## Status
 
+2026-12-20 (later) — **All pages of the prototype rebuilt, for review**
+(branch `prototype/rebuild`). Home approved; Our Approach, What We Do,
+Service (`/what-we-do/construction-management`), Projects, Project
+(EmpowerPharm), Company, Insights, article, Contact and 404 built from the
+current Figma, with the Stacked Cards page transition (`@barba/core`).
+- Structure: shared classes in `new-classes.css`, one
+  `new-classes-<page>.css` per page; page modules are listed in `main.ts`.
+- New shared parts: Accordion, Breadcrumb, Card Button (the 40px outline
+  button inside a card that is one link), page hero, and `dot-field.ts`,
+  which draws the dotted landscape, floor plan and Careers roads live over
+  a still picture (off with reduced motion and on weak machines).
+- Style guide: one page, 20 specimens, most taken from the pages
+  (`sg:start` blocks). Not split across pages again; the canvas tool is not
+  rebuilt.
+- Checked: 14 widths from 360 to 2560, all interactions, transitions
+  through every page twice, headings, axe, preflight (0 to fix). Not
+  checked: Safari, Firefox, real phones, screen readers.
+- Contrast: brand orange on paper is 3:1 in small text (chips, numbers,
+  current nav link) and white on orange 3.4:1; WCAG AA asks 4.5:1. Built
+  as Figma draws it.
+- To confirm with the client or designer:
+  - Our Approach: Figma has two Owners points, not five, and names four of
+    ten route services (07–10 and most photos are ours); Control cards are
+    numbered 01, 02, 04, 05.
+  - Service: Figma draws six services. Only Construction Management has a
+    page; the links to the others lead nowhere yet.
+  - Projects: filter data and three "[Project name TBC]" cards are ours;
+    "Risilience", "Accel-Coata", "toll compactor" are Figma's spelling; the
+    logo wall moves without a pause button.
+  - Company: six of seven portraits missing; "(USE THIS)" in the Vision
+    text, "navigatingcomplex" in a bio.
+  - Insights: categories, three extra cards and the LinkedIn address are
+    ours; "myates@allyant.ca)" and "Here’ s How!" are Figma's; the article
+    in Figma is "Sole Source Procurement".
+  - Contact: Warrenville, IL is labelled CANADA; project fields show for
+    every type but 1 and 2 until one is chosen; thank-you, error and 404
+    copy is ours.
+- CMS fields still missing from the plan: Project (Statement, About 1–4
+  text and image, a label per Story step, Scope pairs), Service accordion
+  rows and deliverables. Finsweet attributes are in place but not tested
+  against the real script. Form routing to three mailboxes and upload
+  limits are Webflow settings.
+
 2026-12-20 — **Prototype rebuilt, Home only, for review.** The first
 prototype was never in git and was lost with the machine it was on. It now
 lives in this repo, in `prototype/` (branch `prototype/rebuild`). Entries

@@ -179,3 +179,39 @@ collected from client repos into those files.
 - Fix: open. The script should find each control by a stable path, not by its position among visible ones.
 - Status: open
 - Found by: claude
+
+### 2026-12-20 · Dragging a slider of links changes page
+- Area: js
+- Scope: template-candidate
+- Symptom: with Barba on, letting go after a drag on a slider card opened the card's page.
+- Cause: the slider called `preventDefault` on the click, which stops the browser but not Barba, whose own click listener sits on the document.
+- Fix: also call `stopPropagation` on the click that ends a drag. `prototype/src/modules/sliders.ts`.
+- Status: open
+- Found by: claude
+
+### 2026-12-20 · Accordion titles double in size inside a heading
+- Area: css
+- Scope: template-candidate
+- Symptom: accordion row titles showed at 64px instead of 32.
+- Cause: the button sits in an `h3`, and the All H3 Headings tag style is 2em, so the button's own em size multiplied.
+- Fix: a class on the heading: `font-size: 1em; margin: 0` (Accordion Heading).
+- Status: open
+- Found by: claude
+
+### 2026-12-20 · A dotted picture read dot by dot comes out nearly empty
+- Area: js
+- Scope: template-candidate
+- Symptom: the live dot canvas drawn from a picture (floor plan, roads) lost most of its lines.
+- Cause: the picture is itself made of dots; sampling one pixel per cell mostly hits the gaps between them.
+- Fix: scale the picture down to one pixel per cell first, so each cell is an average, and stretch its contrast. `prototype/src/modules/dot-field.ts`.
+- Status: open
+- Found by: claude
+
+### 2026-12-20 · wf:a11y and wf:overflow cannot check a prototype
+- Area: mcp
+- Scope: template-candidate
+- Symptom: given a localhost address they try to open `https://<site>.webflow.iohttp//127.0.0.1…`.
+- Cause: the scripts join every argument to the staging address; there is no base option.
+- Fix: open. Run axe and a width sweep on the prototype with Playwright; the scripts should accept a full URL (template).
+- Status: open
+- Found by: claude

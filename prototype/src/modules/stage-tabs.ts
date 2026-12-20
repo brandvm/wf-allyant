@@ -4,7 +4,6 @@
 import { gsap, ScrollTrigger, reducedMotion } from './gsap';
 
 export function initStageTabs() {
-  document.documentElement.classList.add('has-js');
   document.querySelectorAll<HTMLElement>('[data-stage-tabs]').forEach((root) => {
     const all = (n: string) => Array.from(root.querySelectorAll<HTMLElement>(`[data-stage-${n}]`));
     const tabs = all('tab');

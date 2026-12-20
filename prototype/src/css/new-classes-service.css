@@ -1,0 +1,201 @@
+/* NEW CLASSES — WHAT WE DO AND SERVICE TEMPLATE (rules and format: new-classes.css; prefix wwd-, svc-) */
+
+/* Wwd Services — the service journey as a grid of Home's service cards. */
+.section.is-wwd-services { padding-bottom: 0; }
+.wwd-grid { display: grid; width: 100%; grid-template-columns: 1fr 1fr 1fr; grid-column-gap: var(--_spacing---24); grid-row-gap: var(--_spacing---64); }
+.services-card.is-grid { width: 100%; align-items: flex-start; }
+.services-media.is-grid { width: 100%; height: 27.3125em; }
+.services-img.is-left { object-position: 7% 50%; }
+.services-img.is-right { object-position: 90% 50%; }
+.services-img.is-mid-left { object-position: 25% 50%; }
+.services-img.is-low { object-position: 50% 76%; }
+.services-name.is-grid { margin-bottom: 0.2em; line-height: 1.3; }
+.card-button.is-service { margin-top: 1.0667em; }
+
+/* Wwd Routes — three delivery models, each a ruled row. */
+.section.is-wwd-routes { padding-bottom: var(--_spacing---48); }
+.s-wrapper.wwd-routes-wrapper { grid-row-gap: var(--_spacing---56); }
+.wwd-routes-head { display: flex; width: 100%; flex-direction: column; align-items: center; grid-row-gap: var(--_spacing---40); text-align: center; }
+.wwd-routes-title { display: flex; flex-direction: column; align-items: center; grid-row-gap: var(--_spacing---24); }
+.wwd-routes-lead { color: var(--_colors-semantic---text--secondary); }
+.wwd-routes-text { max-width: 37.7143em; }
+.wwd-routes { display: flex; width: 100%; flex-direction: column; grid-row-gap: var(--_spacing---56); }
+.wwd-route { display: flex; flex-direction: column; grid-row-gap: var(--_spacing---56); }
+.wwd-route-rule { height: 1px; margin: 0 1.5625em; background-color: #d3d0c9; transform-origin: 0% 50%; }
+.wwd-route-row { display: grid; grid-template-columns: 389fr 582fr 389fr; }
+.wwd-route-main { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---32); padding-right: var(--_spacing---24); }
+.wwd-route-media { height: 19.875em; border-radius: var(--_radius---16); overflow: hidden; }
+.wwd-route-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wwd-route-text { width: 20.3571em; max-width: 100%; justify-self: end; }
+
+/* Svc Hero — the service's name, intro and photo. */
+.section.is-page-hero.is-svc-hero { padding-bottom: 4.5em; }
+.s-wrapper.svc-hero-wrapper { grid-row-gap: 2.25em; }
+.page-hero.svc-hero { grid-row-gap: 2.25em; }
+.svc-hero-copy { display: flex; width: 100%; flex-direction: column; align-items: center; grid-row-gap: var(--_spacing---24); }
+.page-hero-text.is-svc { max-width: 39.4444em; }
+.page-hero-img.is-svc { object-position: 50% 74%; }
+
+/* Svc Head — chip, title and a line of text, left aligned. */
+.svc-head { display: flex; width: 100%; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---24); }
+.svc-head-title { margin-top: 0.0625em; }
+.svc-head-title.is-works { max-width: 12em; }
+.svc-head-text { color: var(--_colors-semantic---text--secondary); line-height: 1.45; }
+
+/* Svc Cover — six areas in a sideways strip, each with an illustration. */
+.section.is-svc-covers { grid-row-gap: var(--_spacing---56); }
+.services-strip.is-covers { margin-bottom: -0.625em; padding-top: 0.625em; }
+.svc-cover { display: flex; width: 25em; flex-shrink: 0; flex-direction: column; }
+.svc-cover-num { margin-bottom: 1em; font-size: var(--_typography-scale---size--12); letter-spacing: 0.0333em; }
+.svc-cover-title { margin-bottom: 0.375em; line-height: 1.3; }
+.svc-cover-text { margin-bottom: var(--_spacing---40); color: var(--_colors-semantic---text--secondary); line-height: 1.45; }
+.svc-cover-art { position: relative; isolation: isolate; display: flex; width: 100%; height: 35em; align-items: center; justify-content: center; border-radius: var(--_radius---16); background-color: var(--_colors-semantic---background--surface); overflow: hidden; }
+.svc-cover-art.is-warm { background-image: radial-gradient(216% 162% at 50% -62%, #ffb9a4 0%, #f2592b 100%); }
+.svc-cover-ring { position: absolute; width: 32.5em; max-width: none; height: 32.5em; }
+.svc-cover-ring.is-top { left: 7.5em; top: -11.875em; }
+.svc-cover-ring.is-low { left: -10.625em; top: 2.5em; }
+.svc-cover-glow { position: absolute; width: 40em; height: 35em; background-image: radial-gradient(50% 50% at 50% 50%, #f6a07a66 0%, #f6a07a40 45%, #f6a07a00 100%); }
+.svc-cover-glow.is-right { left: 2.875em; top: 18.5em; }
+.svc-cover-glow.is-left { left: -15.25em; top: 20em; }
+.texture.is-svc-1 { left: -42.5625em; top: 0; width: 91.325em; height: 45.625em; transform: scaleX(-1); }
+.texture.is-svc-2 { left: -22.875em; top: -7.0625em; width: 91.325em; height: 45.625em; transform: scaleX(-1); }
+.texture.is-svc-3 { left: -42.5625em; top: -10.625em; width: 91.325em; height: 45.625em; transform: scaleX(-1); }
+.texture.is-svc-4 { left: -92.5em; top: 0; width: 70em; height: 35em; transform: scaleX(-1); }
+.texture.is-svc-5 { left: -26.5625em; top: 0; width: 91.325em; height: 45.625em; transform: scaleX(-1); }
+.texture.is-svc-6 { left: -20.6875em; top: -6.9375em; width: 91.325em; height: 45.625em; transform: scaleX(-1); }
+.texture.is-svc-warm { opacity: 0.6; left: -22.875em; top: -14.875em; width: 91.3125em; height: 49.875em; transform: scaleX(-1); }
+.svc-ui { position: relative; display: flex; width: 18.75em; max-width: calc(100% - 2em); flex-direction: column; grid-row-gap: var(--_spacing---20); padding: var(--_spacing---20) 1.375em; border-radius: var(--_radius---16); background-color: #fffffff0; box-shadow: 0 0.75em 2em 0 #0000001a; }
+.svc-ui-head { display: flex; align-items: center; grid-column-gap: 0.5926em; font-size: 0.8438em; line-height: 1.3; }
+.svc-ui-num { margin-left: auto; color: #0e0f0f66; font-family: var(--_typography-scale---family--mono); font-size: 0.7778em; letter-spacing: 0.0476em; }
+.svc-ui-visual { display: block; width: 100%; height: auto; overflow: visible; }
+.svc-dot { width: 0.5926em; height: 0.5926em; flex-shrink: 0; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--accent); }
+.svc-dot.is-small { width: 0.5714em; height: 0.5714em; }
+
+/* Svc Steps — the strip's progress in three parts. */
+.svc-steps { display: flex; width: 100%; grid-column-gap: 1.0625em; }
+.svc-step { flex: 1 1 0%; margin: -0.75em 0; padding: 0.75em 0; border: 0; background-color: transparent; cursor: pointer; }
+.svc-step-track { height: 0.25em; border-radius: var(--_radius---pill); background-color: #0e0f0f1a; overflow: hidden; transition: background-color 200ms ease; }
+.svc-step-fill { width: 100%; height: 100%; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--accent); transform: scaleX(0); transform-origin: 0% 50%; }
+.svc-step-fill.is-first { transform: scaleX(1); }
+
+/* Svc Works — accordion with one illustration per row. */
+.section.is-svc-works { padding-bottom: 0; }
+.s-wrapper.svc-works-wrapper { grid-row-gap: 4.5em; }
+.svc-works { display: grid; width: 100%; grid-template-columns: minmax(0, 680fr) minmax(0, 640fr); align-items: start; grid-column-gap: var(--_spacing---40); grid-row-gap: var(--_spacing---40); }
+.svc-visuals { position: relative; isolation: isolate; display: grid; height: 45em; grid-template-columns: minmax(0, 1fr); align-items: start; border-radius: var(--_radius---20); background-color: var(--_colors-semantic---background--surface); overflow: hidden; }
+.texture.is-svc-works { left: -52.5625em; top: -10.625em; width: 111.375em; height: 55.625em; transform: scaleX(-1); }
+.svc-visual { position: relative; display: flex; grid-area: 1 / 1; flex-direction: column; align-items: center; padding: 2.75em var(--_spacing---20); }
+.svc-question { display: flex; max-width: 100%; align-items: center; grid-column-gap: 0.875em; padding: var(--_spacing---8) 1.625em var(--_spacing---8) var(--_spacing---8); border: 1px solid #ffffff4d; border-radius: var(--_radius---pill); background-color: #ffffff17; }
+.svc-question-mark { display: block; width: 2.75em; height: 2.75em; flex-shrink: 0; }
+.svc-question-text { font-size: 1.1875em; line-height: 1.3; letter-spacing: -0.0158em; }
+.svc-question-line { width: 0; height: 2.625em; border-left: 1px dashed #0e0f0f59; }
+.svc-scenario { display: flex; width: 31.25em; max-width: 100%; min-height: 22.5em; flex-direction: column; border-radius: var(--_radius---16); background-color: #ffffff; overflow: hidden; }
+.svc-scenario.is-tall { min-height: 27.5em; }
+.svc-scenario-label { display: flex; align-items: center; grid-column-gap: 0.7619em; padding: 2em 2.2857em 0; color: #0e0f0f8c; font-family: var(--_typography-scale---family--mono); font-size: 0.6563em; line-height: 1.3; letter-spacing: 0.0762em; text-transform: uppercase; }
+.svc-scenario-art { display: block; width: 100%; height: auto; }
+.svc-scenario-text { margin-top: auto; padding: 1em 1.6em 1.6em; color: #0e0f0f99; font-size: var(--_typography-scale---size--15); line-height: 1.4; }
+.svc-works-cta { display: flex; width: 100%; flex-direction: column; align-items: center; grid-row-gap: var(--_spacing---24); text-align: center; }
+.svc-works-question { max-width: 13.125em; line-height: 1.3; }
+
+/* Svc Track — four controls over the dotted landscape. */
+.section.is-svc-track { padding-bottom: 28.5em; }
+.s-wrapper.svc-track-wrapper { grid-row-gap: 4.5em; }
+.svc-landscape { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; height: 47.3125em; object-fit: cover; object-position: 50% 100%; }
+.svc-track-head { display: flex; width: 100%; align-items: flex-start; justify-content: space-between; grid-row-gap: var(--_spacing---12); }
+.svc-track-chip { padding: var(--_spacing---12) 0; }
+.svc-track-copy { display: flex; width: 42.5625em; max-width: 100%; flex-direction: column; grid-row-gap: var(--_spacing---24); }
+.svc-track-grid { display: grid; width: 100%; grid-template-columns: 1fr 1fr 1fr 1fr; grid-column-gap: var(--_spacing---16); grid-row-gap: var(--_spacing---16); }
+.outcome-card.is-svc-track { background-color: var(--_colors-semantic---background--surface); }
+
+/* Svc Deliverable — photo cards; the open one is wider with its text. */
+.s-wrapper.svc-get-wrapper { grid-row-gap: var(--_spacing---56); }
+.svc-deliverables { display: flex; width: 100%; grid-column-gap: var(--_spacing---24); grid-row-gap: var(--_spacing---24); }
+.svc-deliverable { position: relative; display: flex; min-width: 0; height: 32.5em; flex: 1 1 0%; align-items: flex-end; padding: var(--_spacing---24); border-radius: var(--_radius---20); color: var(--_colors---brand--paper); overflow: hidden; }
+.svc-deliverable-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.svc-deliverable-img.is-partner { object-position: 34% 50%; }
+.svc-deliverable-shade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-image: linear-gradient(180deg, #00000000 40%, #00000080 100%); }
+.svc-deliverable-copy { position: relative; width: 100%; }
+.svc-deliverable-title { line-height: 1.3; }
+.svc-deliverable-more { display: grid; grid-template-rows: 0fr; opacity: 0; }
+.svc-deliverable-clip { min-height: 0; overflow: hidden; }
+.svc-deliverable-text { width: 23.625em; padding-top: var(--_spacing---16); line-height: 1.45; }
+
+@media screen and (max-width: 991px) {
+  .wwd-grid { grid-template-columns: 1fr 1fr; grid-row-gap: var(--_spacing---48); }
+  .services-media.is-grid { height: 22em; }
+  .wwd-route-row { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; grid-column-gap: var(--_spacing---32); grid-row-gap: var(--_spacing---24); }
+  .wwd-route-media { grid-area: 1 / 2 / 3 / 3; }
+  .wwd-route-text { grid-area: 2 / 1; justify-self: start; }
+  .wwd-route-rule { margin: 0; }
+  .wwd-route, .wwd-routes { grid-row-gap: var(--_spacing---40); }
+  .section.is-svc-covers { grid-row-gap: var(--_spacing---40); }
+  .s-wrapper.svc-works-wrapper, .s-wrapper.svc-track-wrapper { grid-row-gap: var(--_spacing---48); }
+  .s-wrapper.svc-get-wrapper { grid-row-gap: var(--_spacing---40); }
+  .svc-works { grid-template-columns: minmax(0, 1fr); }
+  .svc-visuals { height: auto; }
+  .svc-track-head { flex-direction: column; }
+  .svc-track-chip { padding: 0; }
+  .svc-track-grid { grid-template-columns: 1fr 1fr; }
+  .section.is-svc-track { padding-bottom: 24em; }
+  .svc-deliverables { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: var(--_spacing---16); grid-row-gap: var(--_spacing---16); }
+  .svc-deliverable { height: 26em; }
+  .svc-deliverable-more { grid-template-rows: 1fr; opacity: 1; }
+  .svc-deliverable-text { width: auto; padding-top: var(--_spacing---8); }
+}
+@media screen and (max-width: 767px) {
+  .wwd-grid { grid-column-gap: var(--_spacing---16); }
+  .services-media.is-grid { height: 18em; }
+  .wwd-route-row { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .wwd-route-media, .wwd-route-text { grid-area: auto; }
+  .wwd-route-main { grid-row-gap: var(--_spacing---20); padding-right: 0; }
+  .wwd-route-text { width: 100%; }
+  .section.is-page-hero.is-svc-hero { padding-bottom: var(--_spacing---24); }
+  .svc-question-text { font-size: 1em; }
+  .section.is-svc-track { padding-bottom: 20em; }
+  .svc-landscape { height: 36em; }
+  .svc-deliverables { display: flex; width: auto; align-self: stretch; margin: 0 -1.25em; padding: 0 1.25em; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .svc-deliverable { width: 18em; flex: 0 0 auto; scroll-snap-align: center; }
+}
+@media screen and (max-width: 479px) {
+  .wwd-grid { grid-template-columns: 1fr; grid-row-gap: var(--_spacing---40); }
+  .services-media.is-grid { height: 20em; }
+  .wwd-route-media { height: 15em; }
+  .svc-cover { width: 19em; }
+  .svc-cover-title { font-size: 1.75em; }
+  .svc-cover-art { height: 27em; }
+  .svc-visual { padding: var(--_spacing---24) var(--_spacing---12); }
+  .svc-question-line { height: var(--_spacing---24); }
+  .svc-scenario, .svc-scenario.is-tall { min-height: 0; }
+  .svc-scenario-label { padding: 2em 1.6em 0; }
+}
+
+/* repo-css: designer-cant — text inside SVG is sized in the drawing's units. */
+.svc-svg-text { font-family: "Geist Mono", monospace; font-size: 9.5px; letter-spacing: 0.5px; }
+.svc-svg-label { font-family: "Geist", sans-serif; font-size: 14px; }
+.svc-scenario-art .svc-svg-text { font-size: 10px; letter-spacing: 0.8px; }
+@media screen and (max-width: 479px) {
+  .svc-scenario-art .svc-svg-text { font-size: 13px; letter-spacing: 0.4px; }
+}
+/* repo-css: designer-cant — mask: the landscape melts into the page. */
+.svc-landscape { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 78%, transparent 100%); }
+/* repo-css: designer-cant — hover of a parent, ::-webkit-scrollbar. */
+.services-card:hover .card-button.is-service { background-color: #0e0f0f; color: #fff; }
+.services-card:active .card-button.is-service { background-color: #f2592b; border-color: #f2592b; }
+.svc-step:hover .svc-step-track { background-color: #0e0f0f3d; }
+.svc-step:active .svc-step-track { background-color: #0e0f0f7a; }
+.svc-deliverables::-webkit-scrollbar { display: none; }
+/* repo-css: js-state — accordion.ts shows the current row's illustration. */
+[data-accordion-visual] { transition: opacity 400ms ease, transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s; }
+[data-accordion-visual][data-accordion-state="idle"] { visibility: hidden; opacity: 0; transform: translateY(0.75em); transition-duration: 250ms, 250ms, 0s; transition-delay: 0s, 0s, 250ms; }
+html:not(.has-js) [data-accordion-visual] + [data-accordion-visual] { display: none; }
+/* repo-css: js-state — service.ts widens the current deliverable card. */
+@media screen and (min-width: 992px) {
+  [data-svc-deliverable] { transition: flex-grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  [data-svc-deliverable] .svc-deliverable-more { transition: grid-template-rows 500ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease; }
+  [data-svc-deliverable="active"] { flex-grow: 1.631; }
+  [data-svc-deliverable="active"] .svc-deliverable-more, html:not(.has-js) .svc-deliverable-more { grid-template-rows: 1fr; opacity: 1; }
+}
+/* repo-css: designer-cant — prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-accordion-visual], [data-accordion-visual][data-accordion-state="idle"], [data-svc-deliverable], [data-svc-deliverable] .svc-deliverable-more, .card-button.is-service { transition: none; }
+}

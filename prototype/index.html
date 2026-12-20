@@ -11,12 +11,13 @@
 </head>
 <body>
 <!-- Page shell (conventions.md §1). Built from Figma "For Dev" › HOME (632:121). -->
-<div class="g-page-w">
+<div class="g-page-w" data-barba="wrapper">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- @include partials/nav.html -->
+  <!-- @include partials/transition.html -->
 
-  <div class="g-main-w">
+  <div class="g-main-w" data-barba="container" data-barba-namespace="home" data-page-name="Home">
     <main class="g-main" id="main">
 
       <!-- 01 Hero · Figma 632:122 · module home-hero -->
@@ -285,6 +286,7 @@
           </div>
         </div>
         <div class="featured-track" data-featured-track data-collection="Projects" role="group" aria-roledescription="carousel" aria-label="Featured projects" tabindex="0">
+          <!-- sg:start section=components | name=Project slide | class=.featured-card | note=Card in Featured and Related Projects. -->
           <article class="featured-card" data-featured-card="true">
             <img class="featured-img" src="/images/home/featured-1.webp" alt="" loading="lazy" draggable="false" data-field="Thumbnail" data-featured-img="true">
             <div class="chip is-glass is-corner" data-field="Sector">Sector [TBC]</div>
@@ -299,6 +301,7 @@
               </div>
             </div>
           </article>
+          <!-- sg:end -->
           <article class="featured-card" data-featured-card="true">
             <img class="featured-img" src="/images/home/featured-3.webp" alt="" loading="lazy" draggable="false" data-field="Thumbnail" data-featured-img="true">
             <div class="chip is-glass is-corner" data-field="Sector">Sector [TBC]</div>
@@ -390,11 +393,13 @@
               </figcaption>
             </figure>
             <div class="partner-stats">
+              <!-- sg:start section=components | name=Stat | class=.partner-stat | note=Figure with a label; is-accent for orange. -->
               <div class="partner-stat" data-stagger-item="true">
                 <img class="texture is-overlay is-flip" src="/images/textures/tex-a.webp" alt="" loading="lazy">
                 <div class="partner-value">100<span class="text-accent">+</span></div>
                 <p class="partner-stat-text">Lorem ipsum dolor sit.</p>
               </div>
+              <!-- sg:end -->
               <div class="partner-stat" data-stagger-item="true">
                 <img class="texture is-overlay is-flip" src="/images/textures/tex-a.webp" alt="" loading="lazy">
                 <div class="partner-value">99<span class="text-accent">%</span></div>
@@ -580,7 +585,6 @@
     </main>
 
     <!-- @include partials/footer.html -->
-  </div>
 
   <!-- Film dialog · modules modal, video-player. Stand-in film until Allyant supplies one. -->
   <div class="film" data-modal="film">
@@ -596,6 +600,7 @@
         <button class="film-btn" type="button" aria-label="Full screen" data-player-fullscreen><div class="icon"><i class="icon-glyph ph ph-corners-out" aria-hidden="true" data-component="Icon">&nbsp;</i></div></button>
       </div>
     </div>
+  </div>
   </div>
 </div>
 </body>

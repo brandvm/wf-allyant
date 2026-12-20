@@ -11,5 +11,17 @@
     [667, 375],
     [390, 844]
   ],
-  "pages": ["/"]
+  "pages": [
+    "/",
+    "/our-approach",
+    "/what-we-do",
+    "/what-we-do/construction-management",
+    "/projects",
+    "/projects/empowerpharm-solid-dosage-manufacturing-facility",
+    "/company",
+    "/insights",
+    "/insights/early-contractor-involvement",
+    "/contact",
+    "/404"
+  ]
 }

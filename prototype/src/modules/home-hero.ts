@@ -3,6 +3,7 @@
 // the play button appears. Blur and fades go on each element itself, never on
 // a parent: that would switch off the glass (GOTCHAS).
 import { gsap, reducedMotion } from './gsap';
+import { pageArrival } from './page-arrival';
 
 export function initHomeHero() {
   const root = document.querySelector<HTMLElement>('[data-hero]');
@@ -22,7 +23,7 @@ export function initHomeHero() {
 
   // Load: the heading parts rise and sharpen, the card fades in. Transform
   // and filter only; the scroll story owns opacity through its own timeline.
-  if (scrollY < 10) {
+  if (scrollY < 10 && !pageArrival.swapped) {
     gsap.from(parts, { y: 28, autoAlpha: 0, duration: 0.9, stagger: 0.09, ease: 'power3.out', clearProps: 'all' });
     gsap.from(card, { autoAlpha: 0, duration: 0.9, delay: 0.45, ease: 'power2.out', clearProps: 'all' });
   }

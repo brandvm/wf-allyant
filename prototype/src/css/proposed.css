@@ -263,10 +263,11 @@
 .button-color:hover { background-image: radial-gradient(154% 267% at 50% -167%, #4c5151 0%, #0e0f0f 100%); color: var(--_colors-semantic---button--text-hover); }
 .button-color:active { transform: scale(0.97); box-shadow: inset 1px 1px 6px 0 #ffffff59; }
 /* P15 · Secondary: ink border, hover inverts. */
-.button-color:where(.w-variant-e13de0db-430f-b667-aee3-d545b7e6faea) { background-image: none; box-shadow: none; border-color: var(--_colors---ink-tint--ink-24); }
+.button-color:where(.w-variant-e13de0db-430f-b667-aee3-d545b7e6faea) { background-image: none; box-shadow: none; border-color: var(--_colors---brand--ink); }
 .button-color:where(.w-variant-e13de0db-430f-b667-aee3-d545b7e6faea):hover { background-image: none; background-color: var(--_colors---brand--ink); }
 /* P17 · Button Size: 48 px high at 15 px type; Small 40 px. */
 .button-size { height: 3.2em; padding-right: 1.4667em; padding-left: 1.4667em; white-space: nowrap; }
+.button-size:where(.w-variant-59642798-b49d-486d-53fd-1f7e1042710d) { height: 2.6667em; padding-right: 1.2em; padding-left: 1.2em; font-size: var(--_typography-scale---size--15); }
 .button-content { grid-column-gap: 0.625em; grid-row-gap: 0.625em; }
 /* P21 · Button Icon 1.25em → 1em. */
 .button-icon { font-size: 1em; transition: transform 200ms ease; }

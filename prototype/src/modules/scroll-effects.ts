@@ -22,15 +22,31 @@ export function initWaveText() {
   });
 }
 
+const parallaxParts = (root: ParentNode) =>
+  Array.from(root.querySelectorAll<HTMLElement>('[data-parallax]')).flatMap((box) => {
+    const img = box.querySelector<HTMLElement>('[data-parallax-target]');
+    const travel = (parseFloat(box.dataset.parallax ?? '') || 0.06) * 100;
+    return img ? [{ box, img, travel }] : [];
+  });
+
 /** [data-parallax="<travel>"]: its [data-parallax-target] moves slower than the page. */
 export function initParallax() {
   if (reducedMotion()) return;
-  document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((box) => {
-    const img = box.querySelector<HTMLElement>('[data-parallax-target]');
-    if (!img) return;
-    const travel = (parseFloat(box.dataset.parallax ?? '') || 0.06) * 100;
+  parallaxParts(document).forEach(({ box, img, travel }) => {
     gsap.set(img, { scale: 1 + (travel * 2) / 100 });
     gsap.fromTo(img, { yPercent: -travel }, { yPercent: travel, ease: 'none', scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+}
+
+/** The state initParallax will draw with the page at its top, for a page
+ *  arriving by transition (called before it shows). */
+export function prepareParallax(page: HTMLElement) {
+  if (reducedMotion()) return;
+  const top = page.getBoundingClientRect().top;
+  parallaxParts(page).forEach(({ box, img, travel }) => {
+    const r = box.getBoundingClientRect();
+    const p = gsap.utils.clamp(0, 1, (innerHeight - (r.top - top)) / (innerHeight + r.height));
+    gsap.set(img, { scale: 1 + (travel * 2) / 100, yPercent: -travel + p * 2 * travel });
   });
 }
 

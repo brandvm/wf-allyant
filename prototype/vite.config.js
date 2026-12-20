@@ -9,6 +9,16 @@ const root = import.meta.dirname;
 // 'work/example-item/index.html'.
 const pages = {
   home: 'index.html',
+  ourApproach: 'our-approach/index.html',
+  whatWeDo: 'what-we-do/index.html',
+  service: 'what-we-do/construction-management/index.html',
+  projects: 'projects/index.html',
+  project: 'projects/empowerpharm-solid-dosage-manufacturing-facility/index.html',
+  company: 'company/index.html',
+  insights: 'insights/index.html',
+  article: 'insights/early-contractor-involvement/index.html',
+  contact: 'contact/index.html',
+  notFound: '404/index.html',
   styleGuide: 'design/style-guide/index.html',
 };
 

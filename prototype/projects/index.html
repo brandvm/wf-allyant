@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Allyant</title>
+<meta name="description" content="Selected Allyant projects in pharmaceutical, healthcare, laboratory and advanced manufacturing. Filter by sector, delivery method, size or location.">
+<!-- @include partials/head.html -->
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<!-- Page shell (conventions.md §1). Figma 632:5224 -->
+<div class="g-page-w" data-barba="wrapper">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- @include partials/nav.html -->
+  <!-- @include partials/transition.html -->
+
+  <div class="g-main-w" data-barba="container" data-barba-namespace="projects" data-page-name="Projects">
+    <main class="g-main" id="main">
+
+      <!-- Hero · Figma 632:5293 -->
+      <section class="section is-page-hero is-projects" id="hero">
+        <div class="s-wrapper">
+          <div class="page-hero">
+            <div class="chip is-center"><img class="chip-mark" src="/images/brand/allyant-mark-orange.svg" width="12" height="12" alt=""><div>Projects</div></div>
+            <h1 class="d1 text-capitalize">A selection from our portfolio.</h1>
+            <p class="body-l page-hero-text">Filter by sector, delivery method, size or location to find projects like yours.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters and grid · Figma 632:5300, 632:5318 · Finsweet List v2 attributes (fs-list-*); module projects stands in -->
+      <section class="section is-project-list" id="projects" data-projects="true">
+        <div class="s-wrapper prj-wrapper">
+          <form class="prj-filters" aria-label="Filter projects" fs-list-element="filters" data-filters="true">
+            <div class="prj-pills">
+              <div class="prj-filter" data-filter="sector">
+                <!-- sg:start section=components | name=Filter pill | class=.prj-pill | note=Opens a checkbox menu. -->
+                <button class="prj-pill" type="button" aria-expanded="false" aria-controls="filter-sector" data-filter-toggle="true"><span data-filter-label="true">Sector</span><div class="prj-pill-icon"><div class="icon"><i class="icon-glyph ph-bold ph-plus" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></button>
+                <!-- sg:end -->
+                <div class="prj-menu" id="filter-sector" role="group" aria-label="Sector" data-filter-menu="true">
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="sector" value="Life Sciences" fs-list-field="sector" fs-list-value="Life Sciences" data-filter-option="true"><span>Life Sciences</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="sector" value="Pharmaceutical &amp; Biotechnology" fs-list-field="sector" fs-list-value="Pharmaceutical &amp; Biotechnology" data-filter-option="true"><span>Pharmaceutical &amp; Biotechnology</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="sector" value="Healthcare" fs-list-field="sector" fs-list-value="Healthcare" data-filter-option="true"><span>Healthcare</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="sector" value="Advanced Manufacturing" fs-list-field="sector" fs-list-value="Advanced Manufacturing" data-filter-option="true"><span>Advanced Manufacturing</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="sector" value="Research &amp; Laboratory" fs-list-field="sector" fs-list-value="Research &amp; Laboratory" data-filter-option="true"><span>Research &amp; Laboratory</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="sector" value="Complex Capital Projects" fs-list-field="sector" fs-list-value="Complex Capital Projects" data-filter-option="true"><span>Complex Capital Projects</span></label>
+                </div>
+              </div>
+              <div class="prj-filter" data-filter="delivery">
+                <button class="prj-pill" type="button" aria-expanded="false" aria-controls="filter-delivery" data-filter-toggle="true"><span data-filter-label="true">Delivery method</span><div class="prj-pill-icon"><div class="icon"><i class="icon-glyph ph-bold ph-plus" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></button>
+                <div class="prj-menu" id="filter-delivery" role="group" aria-label="Delivery method" data-filter-menu="true">
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="delivery" value="Construction Management" fs-list-field="delivery" fs-list-value="Construction Management" data-filter-option="true"><span>Construction Management</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="delivery" value="Design-Build" fs-list-field="delivery" fs-list-value="Design-Build" data-filter-option="true"><span>Design-Build</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="delivery" value="General Contracting" fs-list-field="delivery" fs-list-value="General Contracting" data-filter-option="true"><span>General Contracting</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="delivery" value="Pre-Construction" fs-list-field="delivery" fs-list-value="Pre-Construction" data-filter-option="true"><span>Pre-Construction</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="delivery" value="Program Management" fs-list-field="delivery" fs-list-value="Program Management" data-filter-option="true"><span>Program Management</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="delivery" value="Strategic Project Advisory" fs-list-field="delivery" fs-list-value="Strategic Project Advisory" data-filter-option="true"><span>Strategic Project Advisory</span></label>
+                </div>
+              </div>
+              <div class="prj-filter" data-filter="size">
+                <button class="prj-pill" type="button" aria-expanded="false" aria-controls="filter-size" data-filter-toggle="true"><span data-filter-label="true">Size</span><div class="prj-pill-icon"><div class="icon"><i class="icon-glyph ph-bold ph-plus" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></button>
+                <div class="prj-menu" id="filter-size" role="group" aria-label="Size" data-filter-menu="true">
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="size" value="Under 10k sf" fs-list-field="size" fs-list-value="Under 10k sf" data-filter-option="true"><span>Under 10k sf</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="size" value="10–50k sf" fs-list-field="size" fs-list-value="10–50k sf" data-filter-option="true"><span>10–50k sf</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="size" value="50–100k sf" fs-list-field="size" fs-list-value="50–100k sf" data-filter-option="true"><span>50–100k sf</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="size" value="Over 100k sf" fs-list-field="size" fs-list-value="Over 100k sf" data-filter-option="true"><span>Over 100k sf</span></label>
+                </div>
+              </div>
+              <div class="prj-filter" data-filter="region">
+                <button class="prj-pill" type="button" aria-expanded="false" aria-controls="filter-region" data-filter-toggle="true"><span data-filter-label="true">Location</span><div class="prj-pill-icon"><div class="icon"><i class="icon-glyph ph-bold ph-plus" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></button>
+                <div class="prj-menu" id="filter-region" role="group" aria-label="Location" data-filter-menu="true">
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="region" value="Ontario" fs-list-field="region" fs-list-value="Ontario" data-filter-option="true"><span>Ontario</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="region" value="Rest of Canada" fs-list-field="region" fs-list-value="Rest of Canada" data-filter-option="true"><span>Rest of Canada</span></label>
+                  <label class="prj-option"><input class="prj-check" type="checkbox" name="region" value="United States" fs-list-field="region" fs-list-value="United States" data-filter-option="true"><span>United States</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="prj-result">
+              <p class="prj-count" role="status"><span fs-list-element="results-count" data-filter-total="true">9</span> <span data-filter-noun="true">projects</span></p>
+              <button class="prj-reset" type="button" fs-list-element="clear" disabled data-filter-reset="true">Reset filters</button>
+            </div>
+          </form>
+          <div class="prj-grid" role="list" data-collection="Projects" fs-list-element="list" fs-list-load="more" data-stagger-scroll="true" data-project-grid="true">
+            <!-- sg:start section=components | name=Project card | class=.prj-card | note=Projects list. The whole card is one link. -->
+            <div class="prj-card" role="listitem" data-stagger-item="true" data-project="true">
+              <div class="prj-media"><img class="prj-img" src="/images/projects/card-bluerock.webp" alt="Glass office building on a street corner" loading="lazy" data-field="Thumbnail"></div>
+              <div class="chip is-glass is-corner" data-field="Sector">Sector [TBC]</div>
+              <div class="prj-body">
+                <h2 class="d4 prj-name" data-field="Name">Bluerock</h2>
+                <dl class="prj-facts"><div class="prj-fact"><dt class="prj-fact-label">Client</dt><dd class="prj-fact-value" data-field="Client">[TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Size</dt><dd class="prj-fact-value" data-field="Size sf">[TBC] sf</dd></div><div class="prj-fact"><dt class="prj-fact-label">Location</dt><dd class="prj-fact-value" data-field="Location">[LOCATION TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Delivery method</dt><dd class="prj-fact-value" data-field="Delivery label">[TBC]</dd></div></dl>
+                <a class="card-button is-card" href="/projects/bluerock-gmp-manufacturing-facility" aria-label="View project: Bluerock"><div>View project</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></a>
+              </div>
+              <div class="prj-data"><div fs-list-field="sector">Life Sciences</div><div fs-list-field="delivery">Construction Management</div><div fs-list-field="size">10–50k sf</div><div fs-list-field="region">Ontario</div></div>
+            </div>
+            <!-- sg:end -->
+            <div class="prj-card" role="listitem" data-stagger-item="true" data-project="true">
+              <div class="prj-media"><img class="prj-img" src="/images/projects/card-trc-niagara.webp" alt="Bright training room with hexagonal ceiling lights" loading="lazy" data-field="Thumbnail"></div>
+              <div class="chip is-glass is-corner" data-field="Sector">Sector [TBC]</div>
+              <div class="prj-body">
+                <h2 class="d4 prj-name" data-field="Name">TRC Niagara</h2>
+                <dl class="prj-facts"><div class="prj-fact"><dt class="prj-fact-label">Client</dt><dd class="prj-fact-value" data-field="Client">[TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Size</dt><dd class="prj-fact-value" data-field="Size sf">[TBC] sf</dd></div><div class="prj-fact"><dt class="prj-fact-label">Location</dt><dd class="prj-fact-value" data-field="Location">[LOCATION TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Delivery method</dt><dd class="prj-fact-value" data-field="Delivery label">[TBC]</dd></div></dl>
+                <a class="card-button is-card" href="/contact" aria-label="View project: TRC Niagara"><div>View project</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></a>
+              </div>
+              <div class="prj-data"><div fs-list-field="sector">Research &amp; Laboratory</div><div fs-list-field="delivery">Design-Build</div><div fs-list-field="size">10–50k sf</div><div fs-list-field="region">Ontario</div></div>
+            </div>
+            <div class="prj-card" role="listitem" data-stagger-item="true" data-project="true">
+              <div class="prj-media"><img class="prj-img" src="/images/projects/card-cbs.webp" alt="Red and green wall reading Canada’s Lifeline" loading="lazy" data-field="Thumbnail"></div>
+              <div class="chip is-glass is-corner" data-field="Sector">Sector [TBC]</div>
+              <div class="prj-body">
+                <h2 class="d4 prj-name" data-field="Name">CBS</h2>
+                <dl class="prj-facts"><div class="prj-fact"><dt class="prj-fact-label">Client</dt><dd class="prj-fact-value" data-field="Client">[TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Size</dt><dd class="prj-fact-value" data-field="Size sf">[TBC] sf</dd></div><div class="prj-fact"><dt class="prj-fact-label">Location</dt><dd class="prj-fact-value" data-field="Location">[LOCATION TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Delivery method</dt><dd class="prj-fact-value" data-field="Delivery label">[TBC]</dd></div></dl>
+                <a class="card-button is-card" href="/contact" aria-label="View project: CBS"><div>View project</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></a>
+              </div>
+              <div class="prj-data"><div fs-list-field="sector">Healthcare</div><div fs-list-field="delivery">General Contracting</div><div fs-list-field="size">50–100k sf</div><div fs-list-field="region">Rest of Canada</div></div>
+            </div>
+            <div class="prj-card" role="listitem" data-stagger-item="true" data-project="true">
+              <div class="prj-media"><img class="prj-img" src="/images/projects/empowerpharm-blender.webp" alt="V-blender between steel stairs in a clean room" loading="lazy" data-field="Thumbnail"></div>
+              <div class="chip is-glass is-corner" data-field="Sector">Sector [TBC]</div>
+              <div class="prj-body">
+                <h2 class="d4 prj-name" data-field="Name">EmpowerPharm</h2>
+                <dl class="prj-facts"><div class="prj-fact"><dt class="prj-fact-label">Client</dt><dd class="prj-fact-value" data-field="Client">EmpowerPharm Inc.</dd></div><div class="prj-fact"><dt class="prj-fact-label">Size</dt><dd class="prj-fact-value" data-field="Size sf">21,483 sf</dd></div><div class="prj-fact"><dt class="prj-fact-label">Location</dt><dd class="prj-fact-value" data-field="Location">BURLINGTON, ON · 2020</dd></div><div class="prj-fact"><dt class="prj-fact-label">Delivery method</dt><dd class="prj-fact-value" data-field="Delivery label">Construction Management – Fast Track</dd></div></dl>
+                <a class="card-button is-card" href="/projects/empowerpharm-solid-dosage-manufacturing-facility" aria-label="View project: EmpowerPharm"><div>View project</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></a>
+              </div>
+              <div class="prj-data"><div fs-list-field="sector">Pharmaceutical &amp; Biotechnology</div><div fs-list-field="delivery">Construction Management</div><div fs-list-field="size">10–50k sf</div><div fs-list-field="region">Ontario</div></div>
+            </div>
+            <div class="prj-card" role="listitem" data-stagger-item="true" data-project="true">
+              <div class="prj-media"><img class="prj-img" src="/images/projects/card-gay-lea.webp" alt="Kitchen counter with white stools" loading="lazy" data-field="Thumbnail"></div>
+              <div class="chip is-glass is-corner" data-field="Sector">Sector [TBC]</div>
+              <div class="prj-body">
+                <h2 class="d4 prj-name" data-field="Name">Gay Lea</h2>
+                <dl class="prj-facts"><div class="prj-fact"><dt class="prj-fact-label">Client</dt><dd class="prj-fact-value" data-field="Client">[TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Size</dt><dd class="prj-fact-value" data-field="Size sf">[TBC] sf</dd></div><div class="prj-fact"><dt class="prj-fact-label">Location</dt><dd class="prj-fact-value" data-field="Location">[LOCATION TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Delivery method</dt><dd class="prj-fact-value" data-field="Delivery label">[TBC]</dd></div></dl>
+                <a class="card-button is-card" href="/projects/gay-lea-research-and-development-laboratory" aria-label="View project: Gay Lea"><div>View project</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></a>
+              </div>
+              <div class="prj-data"><div fs-list-field="sector">Research &amp; Laboratory</div><div fs-list-field="delivery">Construction Management</div><div fs-list-field="size">Under 10k sf</div><div fs-list-field="region">Ontario</div></div>
+            </div>
+            <div class="prj-card" role="listitem" data-stagger-item="true" data-project="true">
+              <div class="prj-media"><img class="prj-img" src="/images/projects/card-resilience.webp" alt="Stainless steel process equipment in a clean room" loading="lazy" data-field="Thumbnail"></div>
+              <div class="chip is-glass is-corner" data-field="Sector">Sector [TBC]</div>
+              <div class="prj-body">
+                <h2 class="d4 prj-name" data-field="Name">Risilience</h2>
+                <dl class="prj-facts"><div class="prj-fact"><dt class="prj-fact-label">Client</dt><dd class="prj-fact-value" data-field="Client">[TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Size</dt><dd class="prj-fact-value" data-field="Size sf">[TBC] sf</dd></div><div class="prj-fact"><dt class="prj-fact-label">Location</dt><dd class="prj-fact-value" data-field="Location">[LOCATION TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Delivery method</dt><dd class="prj-fact-value" data-field="Delivery label">[TBC]</dd></div></dl>
+                <a class="card-button is-card" href="/contact" aria-label="View project: Risilience"><div>View project</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></a>
+              </div>
+              <div class="prj-data"><div fs-list-field="sector">Pharmaceutical &amp; Biotechnology</div><div fs-list-field="delivery">Design-Build</div><div fs-list-field="size">Over 100k sf</div><div fs-list-field="region">Ontario</div></div>
+            </div>
+            <div class="prj-card" role="listitem" data-stagger-item="true" data-project="true">
+              <div class="prj-media"><img class="prj-img" src="/images/home/featured-3.webp" alt="Office building with dark glass and white trim" loading="lazy" data-field="Thumbnail"></div>
+              <div class="chip is-glass is-corner" data-field="Sector">Sector [TBC]</div>
+              <div class="prj-body">
+                <h2 class="d4 prj-name" data-field="Name">[Project name TBC]</h2>
+                <dl class="prj-facts"><div class="prj-fact"><dt class="prj-fact-label">Client</dt><dd class="prj-fact-value" data-field="Client">[TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Size</dt><dd class="prj-fact-value" data-field="Size sf">[TBC] sf</dd></div><div class="prj-fact"><dt class="prj-fact-label">Location</dt><dd class="prj-fact-value" data-field="Location">[LOCATION TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Delivery method</dt><dd class="prj-fact-value" data-field="Delivery label">[TBC]</dd></div></dl>
+                <a class="card-button is-card" href="/contact" aria-label="View project: [Project name TBC]"><div>View project</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></a>
+              </div>
+              <div class="prj-data"><div fs-list-field="sector">Advanced Manufacturing</div><div fs-list-field="delivery">Pre-Construction</div><div fs-list-field="size">Over 100k sf</div><div fs-list-field="region">Rest of Canada</div></div>
+            </div>
+            <div class="prj-card" role="listitem" data-stagger-item="true" data-project="true">
+              <div class="prj-media"><img class="prj-img" src="/images/home/featured-2.webp" alt="Hospital tower above a city street" loading="lazy" data-field="Thumbnail"></div>
+              <div class="chip is-glass is-corner" data-field="Sector">Sector [TBC]</div>
+              <div class="prj-body">
+                <h2 class="d4 prj-name" data-field="Name">[Project name TBC]</h2>
+                <dl class="prj-facts"><div class="prj-fact"><dt class="prj-fact-label">Client</dt><dd class="prj-fact-value" data-field="Client">[TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Size</dt><dd class="prj-fact-value" data-field="Size sf">[TBC] sf</dd></div><div class="prj-fact"><dt class="prj-fact-label">Location</dt><dd class="prj-fact-value" data-field="Location">[LOCATION TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Delivery method</dt><dd class="prj-fact-value" data-field="Delivery label">[TBC]</dd></div></dl>
+                <a class="card-button is-card" href="/contact" aria-label="View project: [Project name TBC]"><div>View project</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></a>
+              </div>
+              <div class="prj-data"><div fs-list-field="sector">Complex Capital Projects</div><div fs-list-field="delivery">Program Management</div><div fs-list-field="size">Over 100k sf</div><div fs-list-field="region">United States</div></div>
+            </div>
+            <div class="prj-card" role="listitem" data-stagger-item="true" data-project="true">
+              <div class="prj-media"><img class="prj-img" src="/images/home/featured-1.webp" alt="Meeting room with hexagonal acoustic panels" loading="lazy" data-field="Thumbnail"></div>
+              <div class="chip is-glass is-corner" data-field="Sector">Sector [TBC]</div>
+              <div class="prj-body">
+                <h2 class="d4 prj-name" data-field="Name">[Project name TBC]</h2>
+                <dl class="prj-facts"><div class="prj-fact"><dt class="prj-fact-label">Client</dt><dd class="prj-fact-value" data-field="Client">[TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Size</dt><dd class="prj-fact-value" data-field="Size sf">[TBC] sf</dd></div><div class="prj-fact"><dt class="prj-fact-label">Location</dt><dd class="prj-fact-value" data-field="Location">[LOCATION TBC]</dd></div><div class="prj-fact"><dt class="prj-fact-label">Delivery method</dt><dd class="prj-fact-value" data-field="Delivery label">[TBC]</dd></div></dl>
+                <a class="card-button is-card" href="/contact" aria-label="View project: [Project name TBC]"><div>View project</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></a>
+              </div>
+              <div class="prj-data"><div fs-list-field="sector">Life Sciences</div><div fs-list-field="delivery">Strategic Project Advisory</div><div fs-list-field="size">Under 10k sf</div><div fs-list-field="region">United States</div></div>
+            </div>
+          </div>
+          <div class="prj-empty" fs-list-element="empty" data-project-empty="true">
+            <h2 class="d3">No projects match these filters.</h2>
+            <button class="card-button" type="button" data-filter-reset="true"><div>Reset filters</div></button>
+          </div>
+          <!-- sg:start section=buttons | name=Card Button | class=.card-button.is-more | note=Small outlined button inside a card that is one link, and View more. Hover fills ink; pressed shrinks. -->
+          <button class="card-button is-more" type="button" data-project-more="true"><div>View more</div><div><div class="icon"><i class="icon-glyph ph-bold ph-plus" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></button>
+          <!-- sg:end -->
+        </div>
+      </section>
+
+      <!-- Repeat clients · Figma 857:857 · module projects (logo change) -->
+      <section class="section is-clients" id="clients">
+        <div class="s-wrapper prj-clients-wrapper">
+          <div class="head-row is-clients">
+            <div class="head-main"><div class="chip"><img class="chip-mark" src="/images/brand/allyant-mark-orange.svg" width="12" height="12" alt=""><div>Repeat Clients</div></div><h2 class="d2">“And we continue to be called back by our clients.”</h2></div>
+            <p class="head-text is-clients">[TBC — repeat clients and master service agreements, once the client confirms which names can be published.]</p>
+          </div>
+          <div class="prj-clients">
+            <div class="prj-client-grid" role="list" data-collection="Clients" data-logo-wall="true">
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/trc.webp" alt="LGC TRC" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/resilience.webp" alt="Resilience" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/cbs.webp" alt="Canadian Blood Services" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/gay-lea.webp" alt="Gay Lea" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/dalton.webp" alt="Dalton Pharma Services" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/honeywell.webp" alt="Honeywell" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/sanofi.webp" alt="Sanofi" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/fairlife.webp" alt="Fairlife" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/apotex.webp" alt="Apotex" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/seneca.webp" alt="Seneca Polytechnic" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/bluerock.webp" alt="BlueRock Therapeutics" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/fujifilm.webp" alt="Fujifilm" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/fusion.webp" alt="Fusion Pharmaceuticals" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><p class="prj-client-text" data-field="Name" data-logo="true">[JFE Shoji Power — logo TBC]</p></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/norr.webp" alt="NORR" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/novocol.webp" alt="Novocol Pharma" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/piramal.webp" alt="Piramal Pharma Limited" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/traferox.webp" alt="Traferox" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/bimeda.webp" alt="Bimeda" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/blachford.webp" alt="Blachford" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/medipharm.svg" alt="MediPharm Labs" loading="lazy" data-field="Logo" data-logo="true"></div>
+              <div class="prj-client" role="listitem" data-logo-slot="true"><img class="prj-logo" src="/images/projects/logos/yorkdowns.webp" alt="Yorkdowns Chemists" loading="lazy" data-field="Logo" data-logo="true"></div>
+            </div>
+            <div class="prj-trust">
+              <p>Trusted by [000]+ org</p>
+              <div class="prj-trust-rule"></div>
+              <div class="prj-stars" aria-hidden="true"><div class="icon"><i class="icon-glyph ph-fill ph-star" aria-hidden="true" data-component="Icon">&nbsp;</i></div><div class="icon"><i class="icon-glyph ph-fill ph-star" aria-hidden="true" data-component="Icon">&nbsp;</i></div><div class="icon"><i class="icon-glyph ph-fill ph-star" aria-hidden="true" data-component="Icon">&nbsp;</i></div><div class="icon"><i class="icon-glyph ph-fill ph-star" aria-hidden="true" data-component="Icon">&nbsp;</i></div><div class="prj-star-half"><div class="icon"><i class="icon-glyph ph-fill ph-star" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></div>
+              <p class="prj-reviews">[5.0] from [000] reviews</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- @include partials/footer.html -->
+  </div>
+</div>
+</body>
+</html>

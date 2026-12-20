@@ -1,0 +1,157 @@
+/* NEW CLASSES — CONTACT AND 404 (rules and format: new-classes.css; prefix ct-, nf-)
+   The first four groups are the site's form system (approved P18–P36), not
+   only Contact's: Label, Form, Form Field and Form Input exist in Webflow and
+   get these values there; the rest are new. */
+
+/* Label (P18, P24) — mono capitals, with an orange "Optional" beside it. */
+.label { display: flex; align-items: center; grid-column-gap: 0.7273em; font-family: var(--_typography-scale---family--mono); font-size: var(--_typography-scale---size--11); line-height: 1.3; font-weight: var(--_typography-scale---weight--regular); letter-spacing: 0.0727em; text-transform: uppercase; }
+.label-optional { color: var(--_colors-semantic---text--accent); }
+
+/* Form (P19, P20, P23, P30, P34) — 54 px white fields, 20 px apart. */
+.form { display: flex; width: 100%; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---20); }
+.form-field { width: 100%; min-width: 0; align-items: flex-start; }
+.form-input { display: block; width: 100%; height: 3.375em; padding: 0 1.125em; border-color: var(--_colors---ink-tint--ink-12); border-radius: var(--_radius---12); background-color: #ffffff; font-family: var(--_typography-scale---family--base); line-height: 1.3; transition: border-color 200ms ease; }
+.form-input:hover { border-color: var(--_colors---ink-tint--ink-24); }
+.form-input:focus, .form-input:focus-visible { border-color: var(--_colors---brand--ink); outline-style: none; }
+.form-input.is-textarea { min-height: 8.75em; padding-top: 1.125em; padding-bottom: 1.125em; resize: none; }
+.form-input.is-select { display: flex; align-items: center; justify-content: space-between; grid-column-gap: var(--_spacing---12); text-align: left; cursor: pointer; }
+.form-input.is-placeholder { color: var(--_colors---ink-tint--ink-48); }
+.form-input.is-open { border-color: var(--_colors---brand--ink); }
+.form-input.is-error { border-color: #b42318; }
+.form-input.is-error:focus { box-shadow: 0 0 0 1px #b42318; }
+.form-row { display: grid; width: 100%; grid-template-columns: 1fr 1fr; grid-column-gap: var(--_spacing---16); grid-row-gap: var(--_spacing---20); align-items: start; }
+.form-help { color: var(--_colors-semantic---text--secondary); font-size: var(--_typography-scale---size--14); line-height: 1.3; }
+.form-error { display: none; color: #b42318; font-size: var(--_typography-scale---size--14); line-height: 1.3; }
+.form-submit { display: flex; padding-top: var(--_spacing---8); }
+.form-file { position: relative; width: 100%; }
+.form-file-input { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.form-file-box { display: flex; align-items: center; justify-content: space-between; grid-column-gap: var(--_spacing---12); }
+
+/* Form checks and messages (P25–P28, P32). */
+.form-check { display: inline-flex; align-items: flex-start; grid-column-gap: var(--_spacing---12); cursor: pointer; }
+.form-check-input { display: flex; width: 1.25em; height: 1.25em; flex-shrink: 0; align-items: center; justify-content: center; margin: 0; border: 1px solid var(--_colors---ink-tint--ink-24); border-radius: 0.375em; background-color: #ffffff; transition: background-color 200ms ease, border-color 200ms ease; }
+.form-check-input.is-radio { border-radius: var(--_radius---pill); }
+.form-check-label { font-size: 1em; line-height: 1.3; }
+.form-message { display: flex; width: 100%; align-items: flex-start; grid-column-gap: var(--_spacing---12); padding: var(--_spacing---16) 1.125em; border: 1px solid transparent; border-radius: var(--_radius---12); line-height: 1.45; }
+.form-message.is-success { border-color: #1a7f4b3d; background-color: #dfe9df; color: #14613a; }
+.form-message.is-error { border-color: #b423183d; background-color: #f4dfda; color: #b42318; }
+.form-message-icon { display: flex; height: 1.1154em; flex-shrink: 0; align-items: center; font-size: 1.3em; }
+.text-link { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; transition: color 200ms ease; }
+.text-link:hover { color: var(--_colors---brand--accent); }
+.text-link:active { color: var(--_colors---brand--ink); }
+
+/* Select (P31) — the list custom-select.ts draws over a real select. */
+.select-wrap { position: relative; width: 100%; }
+.select-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-chevron { display: flex; flex-shrink: 0; color: var(--_colors---brand--ink); transition: transform 180ms ease; }
+.select-chevron.is-open { transform: rotate(180deg); }
+.select-menu { position: absolute; left: 0; top: 100%; z-index: 5; width: 100%; max-height: 22em; margin-top: 0.375em; padding: 0.375em; border: 1px solid var(--_colors---ink-tint--ink-12); border-radius: var(--_radius---12); background-color: #ffffff; box-shadow: 0 16px 40px -12px #0e0f0f3d; overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-0.25em) scaleY(0.96); transform-origin: 50% 0; transition: opacity 120ms ease, transform 120ms ease, visibility 120ms ease; }
+.select-menu.is-open { opacity: 1; visibility: visible; transform: translateY(0) scaleY(1); transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 0ms; }
+.select-option { padding: 0.625em 0.75em; border-radius: var(--_radius---8); line-height: 1.3; cursor: pointer; }
+.select-option.is-active { background-color: var(--_colors---neutral--sand); }
+.select-option.is-selected { color: var(--_colors---brand--accent); }
+
+/* Contact — intro and supplier card beside the form panel. */
+.section.is-contact { padding-top: 11.75em; padding-bottom: var(--_spacing---96); }
+.s-wrapper.ct-grid { display: grid; grid-template-columns: 494fr 826fr; grid-template-rows: auto 1fr; grid-column-gap: var(--_spacing---40); grid-row-gap: 1.75em; }
+.ct-intro { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.75em; grid-column: 1; grid-row: 1; }
+.ct-intro-text { max-width: 25.5556em; color: var(--_colors-semantic---text--secondary); }
+.ct-supplier { display: grid; width: 100%; min-height: 19.3125em; grid-template-columns: 1fr 1fr; grid-column-gap: 1.75em; align-items: center; align-self: start; grid-column: 1; grid-row: 2; padding: var(--_spacing---8); border: 1px solid #d3d0c9; border-radius: var(--_radius---16); background-color: var(--_colors-semantic---background--surface); }
+.ct-supplier-media { position: relative; height: 100%; min-height: 12em; border-radius: 0.625em; overflow: hidden; }
+.ct-supplier-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.ct-supplier-body { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---24); }
+.ct-supplier-text { display: flex; flex-direction: column; grid-row-gap: var(--_spacing---8); }
+.ct-panel { display: flex; width: 100%; min-width: 0; flex-direction: column; grid-row-gap: var(--_spacing---32); grid-column: 2; grid-row: 1 / span 2; align-self: start; padding: var(--_spacing---40); border: 1px solid #d3d0c9; border-radius: var(--_radius---16); background-color: var(--_colors-semantic---background--surface); }
+.ct-panel-head { display: flex; justify-content: space-between; align-items: center; grid-column-gap: var(--_spacing---24); grid-row-gap: var(--_spacing---16); }
+.ct-reply { display: flex; align-items: center; grid-column-gap: var(--_spacing---16); }
+.ct-avatar { position: relative; flex-shrink: 0; }
+.ct-avatar-img { display: block; width: 2.625em; height: 2.625em; border-radius: var(--_radius---pill); }
+.ct-avatar-badge { position: absolute; right: -0.4375em; bottom: 0; display: flex; width: 1.125em; height: 1.125em; align-items: center; justify-content: center; border-radius: var(--_radius---pill); background-color: #ffffff; }
+.ct-avatar-mark { width: 0.5625em; height: 0.5625em; }
+
+/* Contact offices — two address cards beside the map. */
+.section.is-offices { padding-top: 0; padding-bottom: var(--_spacing---96); }
+.s-wrapper.ct-offices { grid-row-gap: var(--_spacing---56); }
+.ct-offices-grid { display: grid; width: 100%; grid-template-columns: 494fr 826fr; grid-column-gap: var(--_spacing---40); grid-row-gap: var(--_spacing---16); }
+.ct-offices-list { display: grid; grid-column-gap: var(--_spacing---16); grid-row-gap: var(--_spacing---16); }
+.ct-office { display: flex; grid-column-gap: var(--_spacing---24); padding: var(--_spacing---16); border: 1px solid #d3d0c9; border-radius: var(--_radius---16); background-color: var(--_colors-semantic---background--surface); }
+.ct-office-img { display: block; width: 10.75em; height: 12.25em; flex-shrink: 0; border-radius: 0.625em; object-fit: cover; }
+.ct-office-body { display: flex; min-width: 0; flex-grow: 1; flex-direction: column; align-items: flex-start; justify-content: space-between; grid-row-gap: var(--_spacing---20); }
+.ct-office-top { display: flex; width: 100%; justify-content: space-between; align-items: flex-start; }
+.ct-office-mark { display: block; width: 3.4em; height: 3.4em; }
+.ct-office-country { text-transform: uppercase; }
+.ct-office-text { display: flex; flex-direction: column; grid-row-gap: var(--_spacing---8); }
+.ct-map { position: relative; min-height: 29.6875em; border: 1px solid #d3d0c9; border-radius: var(--_radius---20); background-color: var(--_colors-semantic---background--surface); overflow: hidden; }
+.ct-map-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* 404 — one panel as tall as the screen, the house drawn in its corner. */
+.section.is-not-found { min-height: 100svh; padding-top: 5.75em; padding-bottom: 0; }
+.nf-panel { position: relative; isolation: isolate; display: flex; width: 100%; flex-grow: 1; flex-direction: column; align-items: center; justify-content: center; padding: var(--_spacing---64) var(--_spacing---24) 12em; border: 1px solid #d3d0c9; border-radius: var(--_radius---20); background-color: var(--_colors-semantic---background--surface); overflow: hidden; }
+.nf-house { position: absolute; right: -1.5em; bottom: -2.5em; width: 46em; max-width: none; height: auto; opacity: 0.22; filter: invert(1); pointer-events: none; }
+.page-hero.nf-content { position: relative; z-index: 1; }
+.page-hero-text.nf-text { max-width: 30em; text-wrap: balance; }
+.nf-actions { display: flex; flex-wrap: wrap; justify-content: center; grid-column-gap: var(--_spacing---12); grid-row-gap: var(--_spacing---12); }
+
+@media screen and (max-width: 991px) {
+  .section.is-contact { padding-top: 8em; padding-bottom: var(--_spacing---80); }
+  .s-wrapper.ct-grid { grid-template-columns: 1fr; grid-template-rows: auto; grid-row-gap: var(--_spacing---32); }
+  .ct-intro, .ct-panel, .ct-supplier { grid-column: 1; grid-row: auto; }
+  .ct-intro { grid-row-gap: var(--_spacing---24); }
+  .ct-supplier { min-height: 17em; }
+  .section.is-offices { padding-bottom: var(--_spacing---80); }
+  .s-wrapper.ct-offices { grid-row-gap: var(--_spacing---40); }
+  .ct-offices-grid { grid-template-columns: 1fr; }
+  .ct-offices-list { grid-template-columns: 1fr 1fr; }
+  .ct-office { flex-direction: column; grid-row-gap: var(--_spacing---20); }
+  .ct-office-img { width: 100%; height: 13em; }
+  .ct-map { min-height: 26em; }
+  .nf-panel { padding-bottom: 16em; }
+  .nf-house { width: 38em; }
+}
+@media screen and (max-width: 767px) {
+  .section.is-contact, .section.is-offices { padding-bottom: var(--_spacing---64); }
+  .ct-panel { padding: var(--_spacing---24); }
+  .ct-offices-list { grid-template-columns: 1fr; }
+  .ct-office { flex-direction: row; }
+  .ct-office-img { width: 10.75em; height: 12.25em; }
+  .ct-map { min-height: 22em; }
+}
+@media screen and (max-width: 479px) {
+  .ct-panel { margin-right: -0.5em; margin-left: -0.5em; width: auto; padding: var(--_spacing---24) var(--_spacing---16); }
+  .ct-panel-head { flex-direction: column; align-items: flex-start; }
+  .form-row { grid-template-columns: 1fr; }
+  .ct-supplier { grid-template-columns: 1fr; grid-row-gap: var(--_spacing---20); }
+  .ct-supplier-media { height: 16em; }
+  .ct-supplier-body { padding: 0 var(--_spacing---12) var(--_spacing---16); }
+  .ct-office { flex-direction: column; }
+  .ct-office-img { width: 100%; height: 12em; }
+  .nf-panel { padding: var(--_spacing---56) var(--_spacing---20) 15em; }
+  .nf-house { width: 28em; right: -4em; }
+}
+
+/* repo-css: designer-cant — placeholder of every field type, and the native
+   select as it shows until custom-select.ts takes over. */
+.form-input::placeholder { color: #0e0f0f7a; opacity: 1; }
+select.form-input.is-select { -webkit-appearance: none; appearance: none; background-image: url("/images/contact/select-chevron.svg"); background-repeat: no-repeat; background-position: right 1.125em center; background-size: 1em; }
+/* repo-css: designer-cant — the file input is invisible over its box, so the
+   box shows its states. */
+.form-file-input:focus-visible + .form-file-box { border-color: #0e0f0f; }
+.form-file-input:hover + .form-file-box { border-color: #0e0f0f3d; }
+.form-file-input::file-selector-button { cursor: pointer; }
+/* repo-css: js-state — custom-select.ts: the real select stays in the form,
+   out of sight; the list opens upward where there is no room below. */
+[data-select-native] { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+[data-select-up] { top: auto; bottom: 100%; margin-top: 0; margin-bottom: 0.375em; transform-origin: 50% 100%; }
+/* repo-css: js-state — contact.ts: fields another enquiry type doesn't need,
+   and errors under their fields. */
+[data-form-off] { display: none; }
+[data-form-invalid] > .form-error { display: block; }
+/* repo-css: third-party — Webflow hides a form's own messages (w-form-done,
+   w-form-fail) until it is sent; webflow-forms.ts stands in for that. */
+[data-form-done], [data-form-fail] { display: none; width: 100%; outline: none; }
+[data-form-sending] { opacity: 0.7; pointer-events: none; }
+/* repo-css: designer-cant — prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .select-menu, .select-menu.is-open, .select-chevron, .form-input { transition: none; }
+  .select-menu { transform: none; }
+}

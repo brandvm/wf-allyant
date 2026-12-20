@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Allyant</title>
+<meta name="description" content="Talk to Allyant about your project: type, sector, size and timing. Offices in Vaughan, Ontario and Warrenville, Illinois.">
+<!-- @include partials/head.html -->
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<!-- Page shell (conventions.md §1). Figma 632:7838 -->
+<div class="g-page-w" data-barba="wrapper">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- @include partials/nav.html -->
+  <!-- @include partials/transition.html -->
+
+  <div class="g-main-w" data-barba="container" data-barba-namespace="contact" data-page-name="Contact">
+    <main class="g-main" id="main">
+
+      <!-- Hero + Form (Figma 632:7907) -->
+      <section class="section is-contact" id="contact">
+        <div class="s-wrapper ct-grid">
+          <div class="ct-intro">
+            <div class="chip"><img class="chip-mark" src="/images/brand/allyant-mark-orange.svg" width="12" height="12" alt=""><div>Contact</div></div>
+            <h1 class="d1">Talk to Allyant.</h1>
+            <p class="body-l ct-intro-text">Tell us about the project: type, sector, size and timing. Phone is optional.</p>
+          </div>
+          <!-- Form: a Webflow Form Block. The success and error messages are its
+               own Success and Error states. Email routing by enquiry type and the
+               confirmation email are set up on the live site. -->
+          <div class="ct-panel" data-form="true">
+            <div class="ct-panel-head" data-form-head="true">
+              <h2 class="d3">How can we help?</h2>
+              <div class="ct-reply">
+                <div class="ct-avatar"><img class="ct-avatar-img" src="/images/contact/avatar-team.webp" width="42" height="42" alt=""><div class="ct-avatar-badge"><img class="ct-avatar-mark" src="/images/brand/allyant-mark-orange.svg" width="8" height="8" alt=""></div></div>
+                <p class="body-s">We reply within <strong>XX business days.</strong></p>
+              </div>
+            </div>
+            <form class="form" name="Talk to Allyant" method="get" aria-label="Talk to Allyant" data-form-element="true">
+                <div class="form-field" data-form-field="true">
+                    <label class="label" for="enquiry-type">Enquiry type</label>
+                    <div class="select-wrap" data-select="true"><select class="form-input is-select" id="enquiry-type" name="Enquiry type" required="true" data-form-enquiry="true"><option value="">Select enquiry type</option><option value="Start a project">Start a project</option><option value="Invite us to bid or price a project">Invite us to bid or price a project</option><option value="Subcontractor or supplier pre-qualification">Subcontractor or supplier pre-qualification</option><option value="Careers">Careers</option><option value="Support on a current or past project">Support on a current or past project</option><option value="Media, partnerships or a general question">Media, partnerships or a general question</option></select></div>
+                    <p class="form-error" data-form-error="true">Choose an enquiry type.</p>
+                  </div>
+                <div class="form-row">
+                  <div class="form-field" data-form-field="true">
+                    <label class="label" for="full-name">Full name</label>
+                    <input class="form-input" type="text" id="full-name" name="Full name" placeholder="Your name" maxlength="256" autocomplete="name" required="true">
+                    <p class="form-error" data-form-error="true">Enter your name.</p>
+                  </div>
+                  <div class="form-field" data-form-field="true">
+                    <label class="label" for="company">Company</label>
+                    <input class="form-input" type="text" id="company" name="Company" placeholder="Company name" maxlength="256" autocomplete="organization" required="true">
+                    <p class="form-error" data-form-error="true">Enter your company name.</p>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field" data-form-field="true">
+                    <label class="label" for="email">Email</label>
+                    <input class="form-input" type="email" id="email" name="Email" placeholder="name@company.com" maxlength="256" autocomplete="email" required="true">
+                    <p class="form-error" data-form-error="true">Enter an email address, like name@company.com.</p>
+                  </div>
+                  <div class="form-field" data-form-field="true">
+                    <label class="label" for="phone">Phone<span class="label-optional">· Optional</span></label>
+                    <input class="form-input" type="tel" id="phone" name="Phone" placeholder="+1" maxlength="256" autocomplete="tel">
+                    <p class="form-error" data-form-error="true">Enter a full phone number, or leave this empty.</p>
+                  </div>
+                </div>
+                <div class="form-row" data-form-show-for="none 1 2">
+                  <div class="form-field" data-form-field="true">
+                    <label class="label" for="project-type">Project type</label>
+                    <div class="select-wrap" data-select="true"><select class="form-input is-select" id="project-type" name="Project type"><option value="">Select project type</option><option value="New build">New build</option><option value="Renovation or fit-out">Renovation or fit-out</option><option value="Expansion or addition">Expansion or addition</option><option value="Equipment or process upgrade">Equipment or process upgrade</option><option value="Not sure yet">Not sure yet</option></select></div>
+                  </div>
+                  <div class="form-field" data-form-field="true">
+                    <label class="label" for="sector">Sector</label>
+                    <div class="select-wrap" data-select="true"><select class="form-input is-select" id="sector" name="Sector"><option value="">Select sector</option><option value="Healthcare">Healthcare</option><option value="Pharmaceuticals and Biotechnology">Pharmaceuticals and Biotechnology</option><option value="Advanced Manufacturing">Advanced Manufacturing</option><option value="Institutional">Institutional</option><option value="Food and Beverage">Food and Beverage</option><option value="Commercial">Commercial</option><option value="Other">Other</option></select></div>
+                  </div>
+                </div>
+                <div class="form-row" data-form-show-for="none 1 2">
+                  <div class="form-field" data-form-field="true">
+                    <label class="label" for="project-stage">Project stage</label>
+                    <div class="select-wrap" data-select="true"><select class="form-input is-select" id="project-stage" name="Project stage"><option value="">Select project stage</option><option value="Just exploring">Just exploring</option><option value="Planning or pre-design">Planning or pre-design</option><option value="Design under way">Design under way</option><option value="Ready to tender">Ready to tender</option><option value="Already in construction">Already in construction</option></select></div>
+                  </div>
+                  <div class="form-field" data-form-field="true">
+                    <label class="label" for="project-location">Project location</label>
+                    <input class="form-input" type="text" id="project-location" name="Project location" placeholder="City, province or state" maxlength="256">
+                  </div>
+                </div>
+                <div class="form-row" data-form-show-for="none 1 2">
+                  <div class="form-field" data-form-field="true">
+                    <label class="label" for="estimated-size">Estimated size</label>
+                    <div class="select-wrap" data-select="true"><select class="form-input is-select" id="estimated-size" name="Estimated size"><option value="">Select size range</option><option value="Under 5,000 sq ft">Under 5,000 sq ft</option><option value="5,000 to 20,000 sq ft">5,000 to 20,000 sq ft</option><option value="20,000 to 50,000 sq ft">20,000 to 50,000 sq ft</option><option value="Over 50,000 sq ft">Over 50,000 sq ft</option><option value="Not sure yet">Not sure yet</option></select></div>
+                  </div>
+                  <div class="form-field" data-form-field="true">
+                    <label class="label" for="timing">Timing</label>
+                    <div class="select-wrap" data-select="true"><select class="form-input is-select" id="timing" name="Timing"><option value="">When should it start?</option><option value="Within 3 months">Within 3 months</option><option value="3 to 6 months">3 to 6 months</option><option value="6 to 12 months">6 to 12 months</option><option value="More than 12 months">More than 12 months</option><option value="Not sure yet">Not sure yet</option></select></div>
+                  </div>
+                </div>
+                <div class="form-field" data-form-field="true">
+                    <label class="label" for="project-details" data-form-label="true">Project details</label>
+                    <textarea class="form-input is-textarea" id="project-details" name="Project details" placeholder="Tell us about the project, the site and what you need" maxlength="5000" required="true" data-form-details="true" data-message-label="Message" data-message-placeholder="Tell us how we can help"></textarea>
+                    <p class="form-error" data-form-error="true">Add a few words so we know how to help.</p>
+                  </div>
+                <div class="form-field" data-form-field="true">
+                    <label class="label" for="attachments">Attachments<span class="label-optional">· Optional</span></label>
+                    <div class="form-file"><input class="form-file-input" type="file" id="attachments" name="Attachments" multiple="true" aria-describedby="attachments-help" data-file="true"><div class="form-input form-file-box is-placeholder" data-file-box="true"><div class="select-value" data-file-text="true">Upload files</div><div class="icon"><i class="icon-glyph ph ph-upload-simple" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></div>
+                    <p class="form-help" id="attachments-help">Drawings, tender documents, résumé or company information</p>
+                  </div>
+                <div class="form-submit"><button class="button" type="submit" data-form-submit="true" data-wait="Sending…"><div class="button-color is-dark"><div class="button-size"><div class="button-content"><div data-form-submit-label="true">Submit</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></div></div></div></button></div>
+            </form>
+            <div data-form-done="true" role="status" tabindex="-1"><div class="form-message is-success"><div class="form-message-icon"><div class="icon"><i class="icon-glyph ph ph-check-circle" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div><p>Thank you. Your enquiry is with Allyant, and we will reply by email.</p></div></div>
+            <div data-form-fail="true" role="alert" tabindex="-1"><div class="form-message is-error"><div class="form-message-icon"><div class="icon"><i class="icon-glyph ph ph-warning-circle" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div><p>Your enquiry was not sent. Please try again, or email <a class="text-link" href="mailto:info@allyant.ca">info@allyant.ca</a>.</p></div></div>
+          </div>
+          <div class="ct-supplier">
+            <div class="ct-supplier-media"><img class="ct-supplier-img" src="/images/contact/supplier.webp" alt="A site supervisor in a hard hat and high-visibility vest, on the phone with a tablet in hand" loading="lazy" width="224" height="291"></div>
+            <div class="ct-supplier-body">
+              <div class="ct-supplier-text"><h2 class="d6">Supplier Pre-Qualification</h2><p class="text-secondary">Email subcontractors &amp; suppliers:</p></div>
+              <a class="button" href="mailto:suppliers@allyant.ca" data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Label">suppliers@allyant.ca</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></div></div></div></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Offices (Figma 632:8017) -->
+      <section class="section is-offices" id="offices">
+        <div class="s-wrapper ct-offices">
+          <div class="head-row">
+            <div class="head-main"><div class="chip"><img class="chip-mark" src="/images/brand/allyant-mark-orange.svg" width="12" height="12" alt=""><div>Offices</div></div><h2 class="d2">Offices.</h2></div>
+            <p class="body-l text-secondary">Canada / United States</p>
+          </div>
+          <div class="ct-offices-grid" data-stagger-scroll="true">
+            <div class="ct-offices-list" data-collection="Offices">
+            <!-- sg:start section=components | name=Office card | class=.ct-office | note=Contact. -->
+            <article class="ct-office" data-stagger-item="true">
+              <img class="ct-office-img" src="/images/contact/office-vaughan.webp" alt="Allyant's office building in Vaughan, Ontario" loading="lazy" width="172" height="196" data-field="Photo">
+              <div class="ct-office-body">
+                <div class="ct-office-top"><svg class="ct-office-mark" viewBox="0 0 54.4 54.4" width="54" height="54" fill="none" aria-hidden="true"><circle cx="27.2" cy="27.2" r="23.5" stroke="#0e0f0f" stroke-opacity=".5" stroke-dasharray="1.5 1.5"/><circle cx="27.2" cy="27.2" r="3.2" fill="#f2592b"/></svg><p class="num ct-office-country" data-field="Country">Canada</p></div>
+                <div class="ct-office-text"><h3 class="d6" data-field="Address line 1">3100 Steeles Ave W, Suite 500C</h3><p class="text-secondary" data-field="Address line 2">Vaughan, ON L4K 3R1</p></div>
+                <a class="button" target="_blank" rel="noopener" aria-label="Get direction to 3100 Steeles Ave W, Suite 500C, Vaughan, ON L4K 3R1 (opens Google Maps)" href="https://www.google.com/maps/dir/?api=1&amp;destination=3100+Steeles+Ave+W+Suite+500C+Vaughan+ON+L4K+3R1" data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Label">Get direction</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-path" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></div></div></div></a>
+              </div>
+            </article>
+            <!-- sg:end -->
+            <article class="ct-office" data-stagger-item="true">
+              <img class="ct-office-img" src="/images/contact/office-warrenville.webp" alt="Allyant's office building in Warrenville, Illinois" loading="lazy" width="172" height="196" data-field="Photo">
+              <div class="ct-office-body">
+                <div class="ct-office-top"><svg class="ct-office-mark" viewBox="0 0 54.4 54.4" width="54" height="54" fill="none" aria-hidden="true"><circle cx="27.2" cy="27.2" r="23.5" stroke="#0e0f0f" stroke-opacity=".5" stroke-dasharray="1.5 1.5"/><circle cx="27.2" cy="27.2" r="3.2" fill="#f2592b"/></svg><p class="num ct-office-country" data-field="Country">Canada</p></div>
+                <div class="ct-office-text"><h3 class="d6" data-field="Address line 1">4320 Winfield Road, 2nd Floor</h3><p class="text-secondary" data-field="Address line 2">Warrenville, IL 60555</p></div>
+                <a class="button" target="_blank" rel="noopener" aria-label="Get direction to 4320 Winfield Road, 2nd Floor, Warrenville, IL 60555 (opens Google Maps)" href="https://www.google.com/maps/dir/?api=1&amp;destination=4320+Winfield+Road+2nd+Floor+Warrenville+IL+60555" data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Label">Get direction</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-path" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></div></div></div></a>
+              </div>
+            </article>
+            </div>
+            <div class="ct-map" data-stagger-item="true"><img class="ct-map-img" src="/images/contact/map-vaughan.webp" alt="Map of the Vaughan office at 3100 Steeles Avenue West, by Jane Street" loading="lazy" width="826" height="475"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- @include partials/footer.html -->
+  </div>
+</div>
+</body>
+</html>

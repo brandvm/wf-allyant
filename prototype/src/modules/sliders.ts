@@ -46,7 +46,7 @@ export function initServices() {
     if (dragged) strip.scrollLeft = from.left - dx;
   });
   addEventListener('pointerup', () => { from = null; strip.removeAttribute('data-services-drag'); });
-  strip.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); dragged = false; } }, true);
+  strip.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
   update();
 }
 

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | Allyant</title>
+<meta name="description" content="The page you were looking for could not be found.">
+<!-- @include partials/head.html -->
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<!-- Page shell (conventions.md §1). Not in Figma -->
+<div class="g-page-w" data-barba="wrapper">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- @include partials/nav.html -->
+  <!-- @include partials/transition.html -->
+
+  <div class="g-main-w" data-barba="container" data-barba-namespace="404" data-page-name="404">
+    <main class="g-main" id="main">
+
+      <!-- 404 (not in Figma) -->
+      <section class="section is-not-found" id="not-found">
+        <div class="nf-panel">
+          <img class="texture is-overlay is-flip" src="/images/textures/tex-a.webp" alt="" loading="lazy">
+          <img class="nf-house" src="/images/home/whyal-house.webp" width="1326" height="1326" alt="">
+          <div class="page-hero nf-content">
+            <div class="chip is-center"><img class="chip-mark" src="/images/brand/allyant-mark-orange.svg" width="12" height="12" alt=""><div>Error 404</div></div>
+            <h1 class="d1">Page not found.</h1>
+            <p class="body-l page-hero-text nf-text">The page may have moved, or the address may be mistyped.</p>
+            <div class="nf-actions"><a class="button" href="/" data-component="C | Button"><div class="button-color"><div class="button-size"><div class="button-content"><div data-prop="Label">Back to Home</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></div></div></div></a><a class="button" href="/contact" data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size"><div class="button-content"><div data-prop="Label">Contact Allyant</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true" data-component="Icon">&nbsp;</i></div></div></div></div></div></a></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- @include partials/footer.html -->
+  </div>
+</div>
+</body>
+</html>

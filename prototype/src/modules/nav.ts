@@ -3,6 +3,10 @@
 // marked data-nav-theme="dark"; full-screen menu on tablet and phone.
 import { lenis } from './smooth-scroll';
 
+/** Set by initNav; for the page transition (transition.ts). */
+export let closeNavMenu = () => {};
+export let refreshNav = () => {};
+
 export function initNav() {
   const nav = document.querySelector<HTMLElement>('[data-nav]');
   if (!nav) return;
@@ -15,9 +19,12 @@ export function initNav() {
   let last = scrollY;
   let open = false;
 
+  // Stands in for Webflow's Current state, on the first load.
   const path = location.pathname.replace(/\/$/, '') || '/';
-  nav.querySelectorAll<HTMLAnchorElement>('.nav-link').forEach((a) => {
-    if (a.pathname === path) a.setAttribute('aria-current', 'page');
+  nav.querySelectorAll<HTMLAnchorElement>('[data-nav-menu] a').forEach((a) => {
+    if (a.pathname !== path) return;
+    a.setAttribute('aria-current', 'page');
+    a.classList.add('w--current');
   });
 
   const update = () => {
@@ -64,4 +71,10 @@ export function initNav() {
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
   update();
+  closeNavMenu = () => setOpen(false);
+  refreshNav = () => {
+    last = scrollY;
+    nav.removeAttribute('data-nav-hidden');
+    update();
+  };
 }
