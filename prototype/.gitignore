@@ -1,0 +1,9 @@
+# Decoded Figma files (pnpm fig): large, and they hold the client design.
+design/fig/
+
+# Screenshots and crops from pnpm screens and pnpm check:states.
+.screens/
+
+# Built output: pnpm build makes it; the repo root's committed dist/ is the site bundle.
+dist/
+node_modules/

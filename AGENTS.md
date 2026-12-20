@@ -15,6 +15,7 @@ Filled in by `pnpm new-project` on 2026-11-19.
 - Staging site: `https://wf-allyant.webflow.io`
 - Figma file: `https://www.figma.com/design/kQg1wvFPe0W9UO9seCB4ke/Allyant` (key `kQg1wvFPe0W9UO9seCB4ke`; source of truth: page "For Dev", node `632:120`)
 - Staging bundles: `https://brandvm.github.io/wf-allyant/`
+- Prototype: `prototype/` in this repo (`pnpm --dir prototype install`, then `pnpm --dir prototype dev` → `http://127.0.0.1:5313`)
 - Production domain: `not attached yet`
 - Production release: `none yet`
 

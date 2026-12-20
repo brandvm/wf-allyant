@@ -152,3 +152,30 @@ collected from client repos into those files.
 - Fix: both export a prepare step that draws the resting state (`prepareParallax`, `prepareBandOpen`), which transition.ts › prepare calls on the arriving page beside the hero's `fillFrame`; parallax also sets its resting state at once on start (no 'from' frame). Found with a check that pumps GSAP's ticker, arrives at each page through the transition and flags any image that moves more than 1 % of the page width in one frame. Any module that changes the top of a page when it starts needs the same prepare step.
 - Status: open
 - Found by: human
+
+### 2026-12-20 · The prototype was lost: it lived outside the repo
+- Area: ci
+- Scope: template-candidate
+- Symptom: after a machine reset the approved prototype was gone; GitHub had the handoff notes but not the prototype they describe.
+- Cause: the workspace layout keeps `prototype/` beside the repo, with no git of its own, and nothing warns about it.
+- Fix: the prototype lives in `prototype/` inside this repo (`prototypeDir` in webflow-build.config.json). Commit and push it with every session.
+- Status: open
+- Found by: human
+
+### 2026-12-20 · ScrollTrigger pins take no space inside a Section
+- Area: js
+- Scope: template-candidate
+- Symptom: the pinned Home hero and photo card were scrolled over by the next section; the page was 4,000 px too short.
+- Cause: ScrollTrigger turns `pinSpacing` off by default when the pinned element's parent is `display: flex`, and the starter's Section is.
+- Fix: set `pinSpacing: true` on every pin. `prototype/src/modules/home-hero.ts`, `model-scroll.ts`.
+- Status: open
+- Found by: claude
+
+### 2026-12-20 · check:states reports "no pressed state" on something that isn't a button
+- Area: js
+- Scope: template-candidate
+- Symptom: `pnpm check:states` fails on `button.button` (/) and `a.button` (/design/style-guide) although Button Color and Icon Button Box both have `:active` rules.
+- Cause: it lists controls by position after tabbing through the page, then finds them again on a fresh load by that position. A control that is only visible once scrolled (the nav's button) shifts the list, so it tests a slider track and a sidebar link.
+- Fix: open. The script should find each control by a stable path, not by its position among visible ones.
+- Status: open
+- Found by: claude

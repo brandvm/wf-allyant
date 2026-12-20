@@ -1,0 +1,291 @@
+/* PROPOSED CHANGES TO EXISTING WEBFLOW VARIABLES AND CLASS BINDINGS
+   ------------------------------------------------------------------
+   tokens.css and webflow.css are generated from Webflow and never edited.
+   This file overrides them only where the approved design differs. Each
+   block is one change to approve before it is made in Webflow: a variable
+   value, or which variable a class binds. Nothing here adds a class; new
+   classes live in new-classes.css.
+
+   Format, one block per change, lettered P1, P2…:
+
+   P1 · Typography Scale: tighter tracking for large type.
+        Letter Spacing/Tight −0.03em → −0.04em (design: −4% from 24px up).
+   :root { --_typography-scale---letter-spacing--tight: -0.04em; }
+
+   Breakpoint values go in @media blocks at 991 / 767 / 479px, the
+   Designer's Tablet, Mobile Landscape and Mobile, on `:root, body`: the
+   starter sets its breakpoint variable modes on the Body tag, so
+   webflow.css redeclares the variables on `body` in each @media block and
+   a proposal on `:root` alone is overridden for everything on the page.
+   Each smaller block redeclares them again, so repeat a changed value in
+   every breakpoint block below the one it starts at. */
+
+/* Rebuilt 2026-12-20 from docs/handoff/HANDOFF.md (Webflow build list, 2)
+   and the Figma page "For Dev". The numbers are the approved ones there. */
+
+/* P1–P2, P32 · Colors: ink #111111 → #0E0F0F (and its tints), accent
+   #2F5BFF → #F2592B. P3 · NEW Neutral/Sand, Stone, Grey. P35 · NEW Accent 12. */
+:root {
+  --_colors---brand--ink: #0e0f0f;
+  --_colors---brand--accent: #f2592b;
+  --_colors---ink-tint--ink-4: #0e0f0f0a;
+  --_colors---ink-tint--ink-12: #0e0f0f1f;
+  --_colors---ink-tint--ink-24: #0e0f0f3d;
+  --_colors---ink-tint--ink-48: #0e0f0f7a;
+  --_colors---ink-tint--ink-64: #0e0f0fa3;
+  --_colors---neutral--sand: #f4f3f0;
+  --_colors---neutral--stone: #e7e5df;
+  --_colors---neutral--grey: #8b9096;
+  --_colors---accent-tint--accent-12: #f2592b1f;
+}
+
+/* P4–P5 · Colors Semantic: page → Sand, surface → Stone, button → Accent,
+   its hover → Ink. P29 · NEW Button/Text Hover = Paper. */
+:root {
+  --_colors-semantic---background--page: var(--_colors---neutral--sand);
+  --_colors-semantic---background--surface: var(--_colors---neutral--stone);
+  --_colors-semantic---button--background: var(--_colors---brand--accent);
+  --_colors-semantic---button--background-hover: var(--_colors---brand--ink);
+  --_colors-semantic---button--text-hover: var(--_colors---brand--paper);
+}
+
+/* P6–P8 · Typography Scale: NEW Size/11, 13, 15, Family/Mono, Letter
+   Spacing/Close, Line Height/Solid; Tight −0.02 → −0.06em, Wide 0.08 →
+   0.02em, Normal 1.5 → 1.45, Snug 1.25 → 1.2. */
+:root {
+  --_typography-scale---size--11: 0.6875em;
+  --_typography-scale---size--13: 0.8125em;
+  --_typography-scale---size--15: 0.9375em;
+  --_typography-scale---family--mono: "Geist Mono", ui-monospace, monospace;
+  --_typography-scale---letter-spacing--tight: -0.06em;
+  --_typography-scale---letter-spacing--close: -0.04em;
+  --_typography-scale---letter-spacing--wide: 0.02em;
+  --_typography-scale---line-height--solid: 1;
+  --_typography-scale---line-height--normal: 1.45;
+  --_typography-scale---line-height--snug: 1.2;
+}
+
+/* P9 · Typography Role: sizes per breakpoint, regular headings, mono labels. */
+:root {
+  --_typography-role---size--display: var(--_typography-scale---size--80);
+  --_typography-role---size--h1: var(--_typography-scale---size--64);
+  --_typography-role---size--h2: var(--_typography-scale---size--48);
+  --_typography-role---size--h3: var(--_typography-scale---size--32);
+  --_typography-role---size--h4: var(--_typography-scale---size--24);
+  --_typography-role---size--h5: var(--_typography-scale---size--20);
+  --_typography-role---size--h6: var(--_typography-scale---size--18);
+  --_typography-role---size--body-large: var(--_typography-scale---size--18);
+  --_typography-role---size--label: var(--_typography-scale---size--11);
+  --_typography-role---size--button: var(--_typography-scale---size--15);
+  --_typography-role---weight--display: var(--_typography-scale---weight--regular);
+  --_typography-role---weight--h1: var(--_typography-scale---weight--regular);
+  --_typography-role---weight--h2: var(--_typography-scale---weight--regular);
+  --_typography-role---weight--h3: var(--_typography-scale---weight--regular);
+  --_typography-role---weight--h4: var(--_typography-scale---weight--regular);
+  --_typography-role---weight--h5: var(--_typography-scale---weight--regular);
+  --_typography-role---weight--h6: var(--_typography-scale---weight--regular);
+  --_typography-role---letter-spacing--display: var(--_typography-scale---letter-spacing--tight);
+  --_typography-role---letter-spacing--h1: var(--_typography-scale---letter-spacing--tight);
+  --_typography-role---letter-spacing--h2: var(--_typography-scale---letter-spacing--tight);
+  --_typography-role---letter-spacing--h3: var(--_typography-scale---letter-spacing--tight);
+  --_typography-role---letter-spacing--h4: var(--_typography-scale---letter-spacing--close);
+  --_typography-role---letter-spacing--h5: var(--_typography-scale---letter-spacing--close);
+  --_typography-role---letter-spacing--h6: var(--_typography-scale---letter-spacing--close);
+  --_typography-role---line-height--display: var(--_typography-scale---line-height--solid);
+  --_typography-role---line-height--h1: var(--_typography-scale---line-height--tight);
+  --_typography-role---line-height--h2: var(--_typography-scale---line-height--tight);
+  --_typography-role---line-height--h3: var(--_typography-scale---line-height--tight);
+  --_typography-role---line-height--h4: var(--_typography-scale---line-height--snug);
+  --_typography-role---line-height--h5: var(--_typography-scale---line-height--snug);
+  --_typography-role---line-height--h6: var(--_typography-scale---line-height--snug);
+  --_typography-role---family--label: var(--_typography-scale---family--mono);
+  --_typography-role---weight--label: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--label: var(--_typography-scale---line-height--snug);
+  --_typography-role---letter-spacing--label: var(--_typography-scale---letter-spacing--wide);
+}
+
+/* P11–P12 · Spacing: NEW 20, 40, 56, 80, 120. Radius: NEW 12, 16, 20, 40.
+   P13 · Layout: Section Padding 128/64 → 120/40, Nav Padding H → 40. */
+:root {
+  --_spacing---20: 1.25em;
+  --_spacing---40: 2.5em;
+  --_spacing---56: 3.5em;
+  --_spacing---80: 5em;
+  --_spacing---120: 7.5em;
+  --_radius---12: 0.75em;
+  --_radius---16: 1em;
+  --_radius---20: 1.25em;
+  --_radius---40: 2.5em;
+  --_layout---section--padding-v: var(--_spacing---120);
+  --_layout---section--padding-h: var(--_spacing---40);
+  --_layout---nav--padding-h: var(--_spacing---40);
+  --_layout---content--gap: 3.125em;
+}
+@media screen and (max-width: 991px) {
+  :root, body {
+    --_typography-role---size--display: var(--_typography-scale---size--64);
+    --_typography-role---size--h1: var(--_typography-scale---size--48);
+    --_typography-role---size--h2: var(--_typography-scale---size--40);
+    --_typography-role---size--h3: var(--_typography-scale---size--32);
+    --_typography-role---size--h4: var(--_typography-scale---size--24);
+    --_typography-role---size--h5: var(--_typography-scale---size--20);
+    --_typography-role---size--h6: var(--_typography-scale---size--18);
+    --_typography-role---size--body-large: var(--_typography-scale---size--18);
+    --_typography-role---size--label: var(--_typography-scale---size--11);
+    --_typography-role---size--button: var(--_typography-scale---size--15);
+    --_typography-role---weight--display: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h1: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h2: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h3: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h4: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h5: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h6: var(--_typography-scale---weight--regular);
+    --_typography-role---letter-spacing--display: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---letter-spacing--h1: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---letter-spacing--h2: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---letter-spacing--h3: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---letter-spacing--h4: var(--_typography-scale---letter-spacing--close);
+    --_typography-role---letter-spacing--h5: var(--_typography-scale---letter-spacing--close);
+    --_typography-role---letter-spacing--h6: var(--_typography-scale---letter-spacing--close);
+    --_typography-role---line-height--display: var(--_typography-scale---line-height--solid);
+    --_typography-role---line-height--h1: var(--_typography-scale---line-height--tight);
+    --_typography-role---line-height--h2: var(--_typography-scale---line-height--tight);
+    --_typography-role---line-height--h3: var(--_typography-scale---line-height--tight);
+    --_typography-role---line-height--h4: var(--_typography-scale---line-height--snug);
+    --_typography-role---line-height--h5: var(--_typography-scale---line-height--snug);
+    --_typography-role---line-height--h6: var(--_typography-scale---line-height--snug);
+    --_typography-role---family--label: var(--_typography-scale---family--mono);
+    --_typography-role---weight--label: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--label: var(--_typography-scale---line-height--snug);
+    --_typography-role---letter-spacing--label: var(--_typography-scale---letter-spacing--wide);
+    --_layout---section--padding-v: var(--_spacing---96);
+    --_layout---section--padding-h: var(--_spacing---32);
+    --_layout---nav--padding-h: var(--_spacing---32);
+    --_layout---content--gap: var(--_spacing---40);
+  }
+}
+@media screen and (max-width: 767px) {
+  :root, body {
+    --_typography-role---size--display: var(--_typography-scale---size--48);
+    --_typography-role---size--h1: var(--_typography-scale---size--40);
+    --_typography-role---size--h2: var(--_typography-scale---size--32);
+    --_typography-role---size--h3: var(--_typography-scale---size--24);
+    --_typography-role---size--h4: var(--_typography-scale---size--20);
+    --_typography-role---size--h5: var(--_typography-scale---size--18);
+    --_typography-role---size--h6: var(--_typography-scale---size--18);
+    --_typography-role---size--body-large: var(--_typography-scale---size--18);
+    --_typography-role---size--label: var(--_typography-scale---size--11);
+    --_typography-role---size--button: var(--_typography-scale---size--15);
+    --_typography-role---weight--display: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h1: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h2: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h3: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h4: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h5: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h6: var(--_typography-scale---weight--regular);
+    --_typography-role---letter-spacing--display: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---letter-spacing--h1: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---letter-spacing--h2: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---letter-spacing--h3: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---letter-spacing--h4: var(--_typography-scale---letter-spacing--close);
+    --_typography-role---letter-spacing--h5: var(--_typography-scale---letter-spacing--close);
+    --_typography-role---letter-spacing--h6: var(--_typography-scale---letter-spacing--close);
+    --_typography-role---line-height--display: var(--_typography-scale---line-height--solid);
+    --_typography-role---line-height--h1: var(--_typography-scale---line-height--tight);
+    --_typography-role---line-height--h2: var(--_typography-scale---line-height--tight);
+    --_typography-role---line-height--h3: var(--_typography-scale---line-height--tight);
+    --_typography-role---line-height--h4: var(--_typography-scale---line-height--snug);
+    --_typography-role---line-height--h5: var(--_typography-scale---line-height--snug);
+    --_typography-role---line-height--h6: var(--_typography-scale---line-height--snug);
+    --_typography-role---family--label: var(--_typography-scale---family--mono);
+    --_typography-role---weight--label: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--label: var(--_typography-scale---line-height--snug);
+    --_typography-role---letter-spacing--label: var(--_typography-scale---letter-spacing--wide);
+    --_layout---section--padding-v: var(--_spacing---80);
+    --_layout---section--padding-h: var(--_spacing---20);
+    --_layout---nav--padding-h: var(--_spacing---20);
+    --_layout---content--gap: var(--_spacing---32);
+  }
+}
+@media screen and (max-width: 479px) {
+  :root, body {
+    --_typography-role---size--display: var(--_typography-scale---size--48);
+    --_typography-role---size--h1: var(--_typography-scale---size--40);
+    --_typography-role---size--h2: var(--_typography-scale---size--32);
+    --_typography-role---size--h3: var(--_typography-scale---size--24);
+    --_typography-role---size--h4: var(--_typography-scale---size--20);
+    --_typography-role---size--h5: var(--_typography-scale---size--18);
+    --_typography-role---size--h6: var(--_typography-scale---size--16);
+    --_typography-role---size--body-large: var(--_typography-scale---size--18);
+    --_typography-role---size--label: var(--_typography-scale---size--11);
+    --_typography-role---size--button: var(--_typography-scale---size--15);
+    --_typography-role---weight--display: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h1: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h2: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h3: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h4: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h5: var(--_typography-scale---weight--regular);
+    --_typography-role---weight--h6: var(--_typography-scale---weight--regular);
+    --_typography-role---letter-spacing--display: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---letter-spacing--h1: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---letter-spacing--h2: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---letter-spacing--h3: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---letter-spacing--h4: var(--_typography-scale---letter-spacing--close);
+    --_typography-role---letter-spacing--h5: var(--_typography-scale---letter-spacing--close);
+    --_typography-role---letter-spacing--h6: var(--_typography-scale---letter-spacing--close);
+    --_typography-role---line-height--display: var(--_typography-scale---line-height--solid);
+    --_typography-role---line-height--h1: var(--_typography-scale---line-height--tight);
+    --_typography-role---line-height--h2: var(--_typography-scale---line-height--tight);
+    --_typography-role---line-height--h3: var(--_typography-scale---line-height--tight);
+    --_typography-role---line-height--h4: var(--_typography-scale---line-height--snug);
+    --_typography-role---line-height--h5: var(--_typography-scale---line-height--snug);
+    --_typography-role---line-height--h6: var(--_typography-scale---line-height--snug);
+    --_typography-role---family--label: var(--_typography-scale---family--mono);
+    --_typography-role---weight--label: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--label: var(--_typography-scale---line-height--snug);
+    --_typography-role---letter-spacing--label: var(--_typography-scale---letter-spacing--wide);
+    --_layout---section--padding-v: var(--_spacing---64);
+    --_layout---section--padding-h: var(--_spacing---20);
+    --_layout---nav--padding-h: var(--_spacing---20);
+    --_layout---content--gap: var(--_spacing---32);
+  }
+}
+
+/* P14, P29, P33 · Button Color: sheen, inner shadow, label white on hover,
+   97 % when pressed. The sheen is Figma's radial gradient, centred above
+   the button. */
+.button-color {
+  position: relative;
+  background-image: radial-gradient(154% 267% at 50% -167%, #ffb9a4 0%, #f2592b 100%);
+  box-shadow: inset 1px 1px 6px 0 #ffffff59;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+.button-color:hover { background-image: radial-gradient(154% 267% at 50% -167%, #4c5151 0%, #0e0f0f 100%); color: var(--_colors-semantic---button--text-hover); }
+.button-color:active { transform: scale(0.97); box-shadow: inset 1px 1px 6px 0 #ffffff59; }
+/* P15 · Secondary: ink border, hover inverts. */
+.button-color:where(.w-variant-e13de0db-430f-b667-aee3-d545b7e6faea) { background-image: none; box-shadow: none; border-color: var(--_colors---ink-tint--ink-24); }
+.button-color:where(.w-variant-e13de0db-430f-b667-aee3-d545b7e6faea):hover { background-image: none; background-color: var(--_colors---brand--ink); }
+/* P17 · Button Size: 48 px high at 15 px type; Small 40 px. */
+.button-size { height: 3.2em; padding-right: 1.4667em; padding-left: 1.4667em; white-space: nowrap; }
+.button-content { grid-column-gap: 0.625em; grid-row-gap: 0.625em; }
+/* P21 · Button Icon 1.25em → 1em. */
+.button-icon { font-size: 1em; transition: transform 200ms ease; }
+/* P35 · Chip: orange mono capitals with the Allyant mark. */
+.chip {
+  align-items: center;
+  align-self: flex-start;
+  grid-column-gap: 0.8182em;
+  padding: 0.5455em 0.9091em;
+  border-color: var(--_colors---accent-tint--accent-12);
+  border-radius: var(--_radius---pill);
+  background-color: var(--_colors-semantic---background--page);
+  color: var(--_colors-semantic---text--accent);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* P38 · G | Nav W: fixed. P39 · G | Footer W: 20 above, 40 around. */
+.g-nav-w { position: fixed; height: auto; padding-top: var(--_spacing---20); transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.g-nav { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 2.75em; }
+.g-footer-w { padding-top: var(--_spacing---20); padding-bottom: var(--_spacing---40); }
+/* P40 · Body: wrap pretty. */
+body { text-wrap: pretty; }

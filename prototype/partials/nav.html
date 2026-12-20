@@ -1,0 +1,24 @@
+<!-- G | Nav W: one Webflow Component, shared by every page. data-component
+     marks the component's root for tools; it is not made in Webflow. -->
+  <div class="g-nav-w" data-component="G | Nav W" data-nav>
+    <nav class="g-nav" aria-label="Main">
+      <a class="nav-logo" href="/" aria-label="Allyant, home"><img class="nav-logo-img" src="/images/brand/allyant-logo-orange.svg" width="155" height="43" alt=""></a>
+      <div class="nav-menu" id="nav-menu" data-nav-menu>
+        <div class="nav-links" data-nav-scroll data-nav-theme-target>
+          <a class="nav-link" href="/our-approach">Our Approach</a>
+          <a class="nav-link" href="/what-we-do">What We Do</a>
+          <a class="nav-link" href="/projects">Projects</a>
+          <a class="nav-link" href="/company">Company</a>
+          <a class="nav-link" href="/insights">Insights</a>
+          <a class="nav-link" href="/contact">Contact</a>
+        </div>
+        <div class="nav-cta" data-nav-scroll>
+          <a class="button" href="/contact" data-component="C | Button"><div class="button-color"><div class="button-size"><div class="button-content"><div data-prop="Label">Talk to Allyant</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph-bold ph-arrow-right" aria-hidden="true">&nbsp;</i></div></div></div></div></div></a>
+        </div>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle data-nav-theme-target>
+        <span class="nav-toggle-label" data-nav-toggle-label>Menu</span>
+        <span class="icon" aria-hidden="true"><i class="icon-glyph ph ph-list" data-component="Icon" data-nav-toggle-icon>&nbsp;</i></span>
+      </button>
+    </nav>
+  </div>

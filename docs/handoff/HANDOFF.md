@@ -10,10 +10,29 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 2. This file, then `MANUAL-TODO.md` and `BUILD-NOTES.md` in this folder;
    after the build handoff, `REVIEW.md` (feedback rounds until launch) and
    `SEO-PLAN.md`.
-3. The approved design: `../prototype/` (localhost), built from the Figma page
+3. The approved design: `prototype/` (localhost), built from the Figma page
    "For Dev" (https://www.figma.com/design/kQg1wvFPe0W9UO9seCB4ke/Allyant?node-id=632-120), the source of truth.
 
 ## Status
+
+2026-12-20 — **Prototype rebuilt, Home only, for review.** The first
+prototype was never in git and was lost with the machine it was on. It now
+lives in this repo, in `prototype/` (branch `prototype/rebuild`). Entries
+below dated 2026-11 describe the lost version; their decisions, class names
+and behaviour still hold, their files may not exist yet.
+- Built from the current Figma, whose copy has changed since: Why section
+  heading ("Our approach aligns the project team with the client goals"),
+  seven positive points on the photo card, six services instead of ten.
+- Still to build: Our Approach, What We Do, Service, Projects, Project,
+  Company, Insights, article, Contact, 404; page transitions; the canvas
+  tool; the split style guide; style guide rows for the Home classes
+  (`pnpm check:style-guide` fails until then).
+- Simpler than before: the sliders are our own code (no smooothy).
+- Open: the film is a stand-in made from the hero photo; Tender, Bid and
+  Build have no copy or photos; testimonials, figures and client logos are
+  Figma's placeholders; Figma writes "Institutial", built as
+  "Institutional"; LinkedIn, Subcontractors and Accessibility have no
+  address (they go to /contact); photo-card images 2 and 3 are our choice.
 
 2026-11-19 — Setup done (repo facts, workspace, prototype folder, Geist +
 Geist Mono v1.9.2, logo in `../Assets/brand/`). CMS plan v1 drafted (below,
@@ -26,7 +45,7 @@ Done in the session opened in `Allyant/` with the `webflow-allyant` MCP:
 2. ✅ Webflow snapshot, 2026-11-19: read through the MCP (all variables
    with every mode, all classes at every breakpoint and state, the 15
    component variant styles) and compared with
-   `../prototype/webflow-snapshot/`. They match exactly, so the snapshot
+   `prototype/webflow-snapshot/`. They match exactly, so the snapshot
    shipped with the prototype starter is the site's snapshot and was not
    rewritten. Known MCP limits, kept by hand as the README says: the
    `calc()` padding-top on Is Hero and Is Top (the read returns only Nav
@@ -37,7 +56,7 @@ Done in the session opened in `Allyant/` with the `webflow-allyant` MCP:
 Setup committed on branch `setup/allyant` (not pushed, not merged).
 3. ✅ Style guide in the prototype, split across pages, frame in Allyant's
    look (Decisions, 2026-11-19).
-4. ✅ Variable proposals in `../prototype/src/css/proposed.css`, approved
+4. ✅ Variable proposals in `prototype/src/css/proposed.css`, approved
    2026-11-19: A colour (P1–P5), B type (P6–P9), C spacing, radius and
    layout (P11–P13). P10 decided: buttons and card titles stay in Geist (no Host Grotesk).
    The four small Figma accents are annotation colours only (the
@@ -520,7 +539,7 @@ only `Primary/bvm-true-black`):
   (554: eyebrows, labels, numbers), Host Grotesk (286: buttons, card
   titles, filters), JetBrains Mono (54: project numbers/meta). Inter only
   in the annotation panels. Geist and Geist Mono v1.9.2 are in
-  `../Assets/fonts/` and `../prototype/public/fonts/`.
+  `../Assets/fonts/` and `prototype/public/fonts/`.
 - **Colours:** ink `#0E0F0F` (with 70/64/50/45/40 % tints), white,
   orange `#F2592B` (a near-duplicate `#F1592A` to merge), page `#F4F3F0`,
   surface `#E7E5DF`, grey `#8B9096`. (`#0F766E`, `#0D9755`, `#0D5797`,

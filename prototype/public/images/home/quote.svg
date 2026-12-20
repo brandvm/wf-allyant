@@ -1,0 +1,15 @@
+<svg width="65" height="63" viewBox="0 0 65 63" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Frame 46">
+<g id="We Do Not Want to Be Another Service Pro">
+<use xlink:href="#stroke0_0_65" fill="#F2592B"/>
+<use xlink:href="#stroke0_0_65" fill="url(#paint0_radial_0_65)"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_65" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32.5 -39.1369) rotate(90) scale(101.756 140.747)">
+<stop stop-color="#FF997A"/>
+<stop offset="1" stop-color="#F2592B"/>
+</radialGradient>
+<path id="stroke0_0_65" d="M0 36.6667L13.5714 0H25.2381L15.9524 36.6667H25.7143V62.619H0.238095V36.6667H0ZM39.2857 36.6667L52.8571 0H64.5238L55.2381 36.6667H65V62.619H39.5238V36.6667H39.2857Z"/>
+</defs>
+</svg>

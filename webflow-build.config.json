@@ -1,5 +1,6 @@
 {
   "prototypeUrl": "http://127.0.0.1:5313",
+  "prototypeDir": "prototype",
   "devPort": 3213,
   "stagingUrl": "https://wf-allyant.webflow.io",
   "repoDir": ".",
