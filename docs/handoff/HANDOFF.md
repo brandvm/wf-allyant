@@ -15,6 +15,12 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 
 ## Status
 
+2026-12-20 (approval) — **Every prototype page approved by the person.**
+Still needed before the Webflow build starts: the client's approval in
+writing, approval of the CMS plan (with the missing fields listed below),
+and the Prototype handoff checklist (styles plan, MANUAL-TODO). The points
+under "To confirm with the client or designer" stay open.
+
 2026-12-20 (later) — **All pages of the prototype rebuilt, for review**
 (branch `prototype/rebuild`). Home approved; Our Approach, What We Do,
 Service (`/what-we-do/construction-management`), Projects, Project
