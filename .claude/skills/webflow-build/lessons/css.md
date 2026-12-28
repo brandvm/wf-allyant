@@ -6,6 +6,285 @@ Harvested from client builds made from this template (`Scope:
 template-candidate` entries in their `GOTCHAS.md`). Module and file names
 refer to the project the lesson came from; Status is that project's.
 
+### 2026-12-03 · "No sideways scroll" missed cut-off and covered text
+- Area: css
+- Symptom: the width checks passed, but people found text that was cut
+  off or hidden. At 390 a title in a pinned section ran under a photo and
+  a label was cut at the screen edge. On another site the sticky nav's
+  last button ran off the screen between 992 and 1206px.
+- Cause: the section or nav has an ancestor that clips sideways, so
+  nothing scrolls, and `wf:overflow` and `pnpm screens` skip anything a
+  parent clips. Full-page screenshots don't show pinned states.
+- Fix: check by hand, or in a Playwright script, what those two skip:
+  compare the nav's last button with its container's right edge at laptop
+  widths (992–1280); scroll through each pinned section at every check
+  width; compare each text's left and right edge with the screen and with
+  the photo beside it. `wf:overflow --why` lists what it skipped. For a
+  nav that doesn't fit, let its gaps and padding shrink with `clamp()`.
+- Status: fixed in two projects; open in the template (both checks)
+
+### 2026-12-02 · Layout in repo CSS broke the style guide wherever that CSS wasn't loaded
+- Area: css, designer
+- Symptom: published style guide pages (before the push) and the Designer
+  canvas showed specimen boxes one column wide.
+- Cause: `wf:styles` sorts every child, structural and pseudo-element
+  selector into repo CSS, and that list was ported as it was. Nearly all
+  of it could live in Webflow: a class or combo on the child,
+  `first-child`, hover and `::before` through the API, and `calc()` with
+  cqw units and no variables.
+- Fix: read wf:styles' repo CSS list as a proposal. For each rule, first
+  try a class or combo on the child itself. Before calling a page done,
+  load it with the repo stylesheet blocked (Playwright:
+  `page.route(/styles\.css/, (r) => r.abort())`): the layout must hold.
+- Status: fixed in that project
+
+### 2026-12-01 · A sticky grid item travels the whole grid, not its own rows
+- Area: css
+- Symptom: a sticky title spanning two grid rows kept sliding down past
+  the photo beside it and stopped next to a photo in row 3, half covered.
+- Cause: in Chrome a sticky grid item is held inside the grid container,
+  not inside its own grid area, so spanning rows doesn't limit how far it
+  travels.
+- Fix: wrap the sticky element and what it should travel beside (or be
+  covered by) in one block placed on the grid; the block's bottom edge is
+  where it stops. Anything that hangs below (a caption) leaves the flow
+  (`position: absolute; top: 100%`), so the block ends where it should.
+- Status: documented
+
+### 2026-12-01 · esbuild fails the build on a root-relative url() in styles.css
+- Area: css
+- Symptom: after porting a prototype rule with a mask image, `pnpm build`
+  stopped with `Could not resolve "/images/….svg"`.
+- Cause: esbuild bundles every `url()` in the stylesheet. A prototype path
+  (`/images/…`) exists only on the prototype's dev server.
+- Fix: upload the file to Webflow and use its full asset URL. Or copy it
+  to `src/assets/` and add a `file` loader for its extension in
+  `build.mjs`; the next `pnpm update-skills` overwrites that file (see
+  loader-release-ci.md, "`pnpm update-skills` replaces a customised
+  `build.mjs`").
+- Status: fixed in that project
+
+### 2026-12-01 · A sticky child inside an overflow: hidden layer never sticks
+- Area: css
+- Symptom: a background layer on a pinned section needed its canvas held
+  on screen (`position: sticky`) while the section scrolled; the canvas
+  scrolled away instead.
+- Cause: the layer (absolute, inset 0) had `overflow: hidden`, which makes
+  it a scroll container: a sticky child sticks inside it, not to the page.
+- Fix: `overflow: clip` on the layer. It clips the same but is not a
+  scroll container. The same goes for any background layer or wrapper
+  that should hold a sticky child.
+- Status: fixed in that project
+- Found by: claude
+
+### 2026-12-01 · A page class loses to `.section.is-hero` (two classes)
+- Area: css
+- Symptom: a pinned hero kept a plain band the height of the nav above
+  it at every size; on a short window its media ran off the bottom.
+- Cause: the page's own class (`.page-hero { padding: 0 }`, one class)
+  lost to the starter's `.section.is-hero` (padding-top: nav height plus
+  section padding, `min-height: 100svh`), so the section kept its padding
+  above the sticky stage.
+- Fix: write the override as the same combo plus the page class,
+  `.section.is-hero.page-hero`. In Webflow that is a combo class on
+  Section + Is Hero, which is how the Designer would hold it anyway.
+- Status: fixed in that project
+- Found by: human
+
+### 2026-12-01 · Pinned stages break on screen shapes the width checks never try
+- Area: css
+- Symptom: on a short landscape window (986×520) a pinned hero's media ran
+  off the bottom; text in other pinned sections spilled past the screen at
+  1440×700, 2560×1080 and on rotated phones. `pnpm screens` passed,
+  because it checks widths at one height.
+- Cause: a pinned stage (sticky, `100svh`) has a fixed height, but its
+  content is sized in em, which follows the width only. A `min-height` on
+  the stage then pushes it taller than the screen.
+- Fix: scale each pinned stage's type and spacing with the screen height
+  when it is shorter than the design's:
+  `font-size: clamp(0.62em, calc(100svh / var(--stage-h)), 1em)`, with
+  `--stage-h` the design frame's height ÷ 16 (56.25 for a 900px frame;
+  on phones, the phone frame's height ÷ 16). No `min-height` on the stage. Media that must
+  fill the space left is fitted by script. On landscape phones under
+  450px tall, unpin (track height auto, stage `position: relative`):
+  nothing pinned is readable there. Run `pnpm ratios` in the prototype on
+  every page with pinned or full-screen sections: it loads 14 screen
+  shapes and reports any stage whose content spills.
+- Status: fixed in that project
+- Found by: human
+
+### 2026-11-30 · Fluid scaling shrinks small UI text below the design frame
+- Area: css
+- Symptom: nav links drawn at 12px in Figma rendered at about 10px on a
+  1200px screen.
+- Cause: the body's font size follows the screen below the design frame
+  (§01), and every em size follows the body.
+- Fix: when the designer wants a component at a fixed size, set
+  `font-size: 1rem` on its wrapper and keep em inside it (the root font
+  size doesn't scale). Only where they ask for it.
+- Status: open (ask per project)
+
+### 2026-11-26 · `:has()` can't be nested; a relative selector reaches the next sibling's child instead
+- Area: css
+- Symptom: a rule that hides a separator dot before an empty field,
+  `.dot:has(+ :has(> .w-dyn-bind-empty))`, never matched.
+- Cause: `:has()` inside `:has()` is invalid CSS, and the browser drops
+  the whole rule without a message. One invalid selector in a list drops
+  the list too.
+- Fix: let the relative selector walk down instead:
+  `.dot:has(+ * > .w-dyn-bind-empty)`. Keep each `:has()` rule on its own,
+  and check a new one on the published page, not only in the build.
+- Status: fixed in that project
+
+### 2026-11-26 · A centred nowrap bar with longer copy runs off both edges, and `wf:overflow` doesn't see it
+- Area: css, designer
+- Symptom: a bar of highlights (absolute, `left: 50%` with
+  `translateX(-50%)`, `white-space: nowrap`) ran off both screen edges
+  from 768 to 1200px on sites with longer copy. `wf:overflow` reported
+  nothing at 13 widths.
+- Cause: nothing limits the bar's width, and its section clips
+  (`overflow: clip`), so the page never scrolls and the check skips it.
+- Fix: on the bar, `width: max-content; max-width: calc(100% - 4em);
+  white-space: normal` (the section is its containing block). It stays
+  one row and each item's text wraps in its own column. Don't use
+  `flex-wrap`: dividers are left hanging at the line ends. Test with the
+  longest copy any page will hold.
+- Status: fixed in four projects; open in the template (`wf:overflow`
+  also misses a box that starts left of 0)
+
+### 2026-11-18 · Rich-text margin trims flatten designed embeds
+- Area: css
+- Symptom: designed blocks pasted into a CMS rich-text field as Embeds
+  (cards, a diagram, a row of tiles) lost their spacing; a cards row sat
+  on the button above it.
+- Cause: the repo's rich-text rule that zeroes the first child's top
+  margin and the last child's bottom margin also matched elements inside
+  the embed. A `.w-embed` is a `div`, so `div:first-child > :first-child`
+  hits its first child, and a version that matched any depth with
+  `!important` flattened every nested first and last child.
+- Fix: keep the trim to direct children of `.w-richtext`, and exclude
+  designed embeds with `:not(:where(.w-embed, .w-embed *))` (or a list of
+  the embed classes). Check every new designed embed in rich text against
+  the trim.
+- Status: fixed in that project
+
+### 2026-11-18 · Embed markup collides with the site's own class names
+- Area: css, designer
+- Symptom: rows in a block pasted into a CMS rich-text Embed overlapped
+  and their text was squashed.
+- Cause: the embed was generated from prototype markup with short class
+  names (`d1`–`d5`, `dot`) that were also Webflow site classes (display
+  headings, a decorative dot); the site stylesheet styled the embed's
+  elements too.
+- Fix: give embed markup its own prefix (for example `sx-*`) in the
+  generator and in the CMS HTML. Before adding prototype markup to an
+  Embed or rich text, check its class names against the published site
+  CSS (every class in the site's `webflow.css`).
+- Status: fixed in that project
+
+### 2026-11-18 · A decorative image behind a canvas became the LCP and a flicker
+- Area: css, perf
+- Symptom: a hero painted flat colour, then jumped to its gradient when a
+  ~240 KB poster JPEG arrived; mobile LCP was 6.2 s, on that image.
+- Cause: the decorative background behind a WebGL canvas was an `<img>`
+  in an Embed, so it was both late and the largest paint.
+- Fix: ship a tiny (about 48px wide) copy of the same frame inline in the
+  stylesheet as the section's background (a ~1.5 KB data URI, scaled up,
+  tagged `repo-css: designer-cant` for the inline data URI), drop the
+  `<img>`, and fade the canvas in over it. Mobile LCP went from 6.2 to
+  4.1 s, with no colour jump.
+- Status: fixed in that project
+
+### 2026-11-13 · Backdrop blur on a moving element stutters
+- Area: css, perf
+- Symptom: a card carousel moved by a CSS transform loop was "not smooth"
+  on a phone and on desktop. Headless Chromium showed nothing: its frame
+  rate and trace looked fine, and script work was under 15 ms in 3 s.
+- Cause: each card had a frosted frame (`backdrop-filter: blur`) and
+  small glass dots (also `backdrop-filter`), dozens per copy of the
+  track. A backdrop blur on a moving layer is re-rendered on the GPU every
+  frame; headless or emulated GPUs don't show the cost.
+- Fix: bake the frost into the image: the photo under the frame is a
+  pre-blurred, slightly darkened WebP (about 10 KB; mirrored edges so the
+  blur doesn't darken them), and the frame has no blur and no tint. Small
+  glass elements inside the moving track get a flat tint. A plain
+  `filter: blur` on the photo also works, but a flattened image costs
+  nothing. Keep `backdrop-filter` off anything that animates, and judge
+  smoothness on a real device, not in headless Chrome.
+- Status: fixed in that project
+
+### 2026-11-13 · A later stylesheet's base rule beats an earlier breakpoint rule
+- Area: css
+- Symptom: (1) in the repo, a rule for a width the Designer has no
+  breakpoint for (`@media (max-width: 1279px)`) also won at 991px and
+  below, so a stacked side nav was 224px tall instead of 59px and the
+  content started 165px lower than the prototype. (2) In a prototype,
+  restyling existing classes in a second CSS file broke the phone layout:
+  a stacked intro was 43em tall and panels kept their desktop padding.
+- Cause: the same specificity, so source order decides. Repo CSS loads
+  after `webflow.css`, so its rule beats the Designer's 991/767/479
+  values for the same class and property. In the prototype the newer
+  file's plain rule beats the older file's `@media` rule. (A `flex-basis`
+  meant as a width also becomes a height once the parent is a column.)
+- Fix: give a repo rule for an in-between width a floor:
+  `@media (min-width: 992px) and (max-width: 1279px)`, for every property
+  the Designer also sets at a smaller breakpoint. In a prototype override
+  file, restate every changed property that has a breakpoint value in
+  that file's own media blocks. In Webflow itself this can't happen (one
+  class, one value per breakpoint). After either, check 820 and 390, not
+  only the width you changed.
+- Status: fixed in two projects
+
+### 2026-11-10 · Inside an embedded form's iframe, breakpoints read the iframe's width
+- Area: css, js
+- Symptom: a two-column form grid with a one-column style at the 767
+  breakpoint showed one column in a 576px-wide form on a 1440 screen.
+- Cause: the form embed (HubSpot) copies the page's stylesheets into its
+  iframe, so every media query there tests the iframe's viewport, not the
+  page's.
+- Fix: classes used inside the iframe size by their own width, not by
+  breakpoints, e.g. `repeat(auto-fit, minmax(min(100%, 16em), 1fr))`.
+  Also: an IntersectionObserver only sees targets in its own window, so
+  observe iframe elements with the frame's own `IntersectionObserver`. A
+  reserved min-height for the form must be re-measured whenever its layout
+  changes.
+- Status: fixed in that project
+
+### 2026-11-09 · Double, missing and clipped focus rings on wrapped controls
+- Area: css, designer
+- Symptom: a native select showed its square ring inside a rounded pill
+  that drew its own; an input showed its focus border plus an outline 3px
+  away (two indicators, on mouse click too); custom radios showed their
+  own ring inside the wrapper's Focus Within ring; visually hidden radios
+  had no visible focus at all; a focusable panel's ring was clipped by its
+  card's `overflow: hidden`.
+- Cause: a fallback `:focus-visible` ring lands on whichever element has
+  focus, also when its wrapper draws the ring; a `<select>` matches
+  `:focus-visible` on a mouse click; the Designer has Focus Within but no
+  keyboard-only state for a parent.
+- Fix: one indicator per control. Inputs: Focus and Focus Visible = the
+  active border plus one outline at offset 0. Wrappers that draw the ring
+  (a pill, a choice, a segmented tab) carry its colour, width and offset
+  in the Designer with `outline-style: none`; a `designer-cant` repo rule
+  `.wrapper:has(:focus-visible) { outline-style: solid }` only switches
+  the style on, so the colour stays a Designer variable and repo CSS reads
+  no variable name. The inner control's Focus Visible is outline none.
+  Inside an `overflow: hidden` parent, use a negative (inset) offset.
+  Audit with Tab and with mouse clicks, at desktop and phone width.
+- Status: fixed in that project
+
+### 2026-10-12 · `mix-blend-mode` stops blending inside S Wrapper
+- Area: css, designer
+- Symptom: a logo row with `mix-blend-mode` disappeared (or stopped
+  blending) once it was moved inside the section's S Wrapper.
+- Cause: S Wrapper is `position: relative` with a `z-index`, which makes
+  it a stacking context; a blend mode only blends with what is inside the
+  same stacking context, not with the section background behind it.
+- Fix: keep blended elements out of S Wrapper (cap their width directly),
+  or put the background they blend with inside the same stacking context.
+  Any `z-index` on an ancestor has the same effect.
+- Status: fixed in that project
+
 ### 2026-10-30 · Font fallback metrics: calibrate `size-adjust` on the site's own text
 - Area: css, perf
 - Symptom: while the web fonts loaded, headings moved 2–3px and hero text
@@ -33,15 +312,19 @@ refer to the project the lesson came from; Status is that project's.
 ### 2026-10-29 · Figma sizes come out small on classes with their own type size
 - Area: css
 - Symptom: inputs were 27.5px high instead of 40, and chips and badges
-  were smaller than in Figma, though every value was taken from it.
+  were smaller than in Figma, though every value was taken from it. The
+  other way round: a 17em display wordmark with a 40px section padding
+  variable on it got 1,450px of padding and pushed its text off screen.
 - Cause: em spacing is computed against the element's own font size
   (conventions §6). Spacing variables are em at 16px, so on a 12–15px
   class they shrink; and an input nested in its label took its size
   (0.75em) from the label's 11px.
 - Fix: on those classes, variable-bound spacing is `calc(var(--x) * 16 /
   <font px>)` and plain Figma numbers are em at that size; label and
-  control are siblings, as in a Webflow Form Field. Measure rendered px
-  against Figma, not the CSS values.
+  control are siblings, as in a Webflow Form Field. On display-size type,
+  put the spacing on a wrapper at the normal font size and leave only the
+  font size on the type element. Measure rendered px against Figma, not
+  the CSS values.
 - Status: fixed in that project's prototype
 - Found by: claude
 
@@ -71,6 +354,11 @@ refer to the project the lesson came from; Status is that project's.
   `dist/live/styles.css` (build.mjs), and a `BUNDLE = "live/"` folder in
   loader.html (also in 2a's href); the tests read it like SITE. At the
   redesign's launch BUNDLE becomes `""` and `src/live/` is deleted.
+  `pnpm update-skills` replaces `build.mjs` with the template's and drops
+  the `src/live/` entries: `pnpm build` then deletes `dist/live/`, and a
+  push removes the bundle the live pages load. After every update, check
+  `git diff build.mjs` and restore project entries (mark them with a
+  comment) before building or pushing.
 - Status: open in the template (a bundle folder in the loader)
 - Found by: claude
 
@@ -265,7 +553,11 @@ refer to the project the lesson came from; Status is that project's.
   Webflow rewrites its own references but cannot reach this bundle, so
   `var(--_layout---container--max-width, none)` fell back to `none`.
 - Fix: avoid referencing Webflow variable names in repo CSS; if one is
-  needed, log it here so renames get checked.
+  needed, log it here so renames get checked. Agents building sections
+  still write them (11 rules on one project, copied from the Designer
+  classes around them): tell each agent the rule, run
+  `grep -n 'var(--_' src/styles.css` before a commit, and replace each hit
+  with its approved value. `pnpm check` doesn't look for it.
 - Status: fixed in the template — the template no longer references Webflow variable names; the AGENTS.md policy forbids new ones without approval
 - Found by: human
 
@@ -375,5 +667,34 @@ refer to the project the lesson came from; Status is that project's.
   group the same `fs-list-operator`, spelled `contain`, and every label a
   custom `for`. Check attribute values against the Finsweet v2 docs and
   `recipes/finsweet/`: typos fail silently.
+  An "All" built as `fs-list-element="clear"` never gets the active class
+  (Finsweet toggles it on radio and checkbox labels only): make All a
+  radio in the group with `value=""`, `fs-list-value=""` and `checked`.
+  `fs-list-activeclass="is-active"` on each radio uses a Designer combo
+  instead of `.is-list-active`.
 - Status: fixed in two projects
 - Found by: claude + codex
+
+## Rules from Modern Web Guidance
+
+From Chrome's [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance)
+(see [../reference/](../reference/README.md#chromes-modern-web-guidance)),
+for the repo's CSS and the prototype's. Designer styles follow the site's
+variables and classes.
+
+- **Viewport units:** full-screen and pinned sections use `svh` (or `dvh`
+  where the height may change while visible), never `vh`, which mobile
+  browser bars make too tall (Modern Web Guidance, CSS).
+- **Reduced motion:** opt in to motion with
+  `@media (prefers-reduced-motion: no-preference)`; an animation that is
+  turned off leaves the content at its final state, never at `opacity: 0`
+  or off its place (Modern Web Guidance, accessibility).
+- **Animate only `transform` and `opacity`;** width, height, top, margin
+  and clip-path changes repaint or reflow every frame (Modern Web
+  Guidance, Core Web Vitals).
+- **`content-visibility: auto`** only on long sections below the fold,
+  always with `contain-intrinsic-size`, never above the fold or on a
+  pinned section (Modern Web Guidance, CSS).
+- **Text in em or rem,** never px, so the OS text size and 200% zoom
+  work; the template's §01 scaling is em-based for this reason (Modern Web
+  Guidance, accessibility).
